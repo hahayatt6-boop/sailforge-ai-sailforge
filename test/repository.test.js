@@ -68,3 +68,43 @@ test('repository stores settings separately from records', async () => {
   const saved = JSON.parse(await readFile(path.join(dataDir, 'db.json'), 'utf8'));
   assert.deepEqual(saved.settings, settings);
 });
+
+test('repository collection names cannot mutate object prototypes', async () => {
+  const dataDir = await tempDataDir();
+  const repository = await createRepository({ dataDir });
+
+  await assert.rejects(
+    () => repository.insert('__proto__', { title: 'Prototype payload' }),
+    /Unsafe collection name/
+  );
+  await assert.rejects(
+    () => repository.insert('constructor', { title: 'Constructor payload' }),
+    /Unsafe collection name/
+  );
+
+  const inserted = await repository.insert('materials', { title: 'Normal payload' });
+  assert.equal(inserted.title, 'Normal payload');
+  assert.equal(Object.prototype.title, undefined);
+});
+
+test('repository returns detached record copies', async () => {
+  const dataDir = await tempDataDir();
+  const repository = await createRepository({ dataDir });
+  const inserted = await repository.insert('materials', {
+    title: 'Launch clip',
+    tags: ['launch']
+  });
+
+  inserted.title = 'Mutated insert';
+  inserted.tags.push('outside');
+  assert.equal((await repository.get('materials', inserted.id)).title, 'Launch clip');
+  assert.deepEqual((await repository.get('materials', inserted.id)).tags, ['launch']);
+
+  const listed = await repository.list('materials');
+  listed[0].title = 'Mutated list';
+  assert.equal((await repository.get('materials', inserted.id)).title, 'Launch clip');
+
+  const updated = await repository.update('materials', inserted.id, { tags: ['reviewed'] });
+  updated.tags.push('outside');
+  assert.deepEqual((await repository.get('materials', inserted.id)).tags, ['reviewed']);
+});
