@@ -1,5 +1,5 @@
 import { execFile as nodeExecFile } from 'node:child_process';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { promisify } from 'node:util';
 
@@ -9,6 +9,7 @@ import { resolveInside, safeFileName } from '../lib/files.js';
 const execFilePromise = promisify(nodeExecFile);
 
 export async function synthesizeSpeech(request = {}, config = {}, dependencies = {}) {
+  if (!config.provider) return dryRunSpeech(request);
   const provider = config.provider || 'local';
   if (provider === 'fish') return synthesizeFish(request, config, dependencies.fetch || globalThis.fetch);
   if (provider === 'minimax') return synthesizeMiniMax(request, config, dependencies.fetch || globalThis.fetch);
@@ -35,12 +36,14 @@ async function synthesizeFish(request, config, fetchImpl) {
     signal: AbortSignal.timeout(config.timeoutMs || 30000)
   });
   await assertOk(response, 'Fish Audio request failed');
+  const data = Buffer.from(await response.arrayBuffer());
+  assertNonEmptyAudio(data, 'Fish Audio returned empty audio');
   return writeAudio({
     provider: 'fish',
     outputDir: config.outputDir,
     fileName: request.fileName || `speech.${format}`,
     contentType: format === 'wav' ? 'audio/wav' : 'audio/mpeg',
-    data: Buffer.from(await response.arrayBuffer())
+    data
   });
 }
 
@@ -54,7 +57,7 @@ async function synthesizeMiniMax(request, config, fetchImpl) {
       'Content-Type': 'application/json'
     },
     body: JSON.stringify({
-      model: config.model || 'speech-02-turbo',
+      model: config.model || 'speech-2.8-turbo',
       text: request.text || '',
       stream: false,
       output_format: 'hex',
@@ -65,12 +68,19 @@ async function synthesizeMiniMax(request, config, fetchImpl) {
   });
   await assertOk(response, 'MiniMax request failed');
   const data = await response.json();
+  const audioHex = data.data?.audio;
+  if (!audioHex) throw new AppError('MiniMax returned missing audio', { status: 502, code: 'provider_error' });
+  if (!/^(?:[0-9a-f]{2})+$/iu.test(audioHex)) {
+    throw new AppError('MiniMax returned malformed audio', { status: 502, code: 'provider_error' });
+  }
+  const audio = Buffer.from(audioHex, 'hex');
+  assertNonEmptyAudio(audio, 'MiniMax returned empty audio');
   return writeAudio({
     provider: 'minimax',
     outputDir: config.outputDir,
     fileName: request.fileName || `speech.${format}`,
     contentType: format === 'mp3' ? 'audio/mpeg' : 'audio/wav',
-    data: Buffer.from(data.data?.audio || '', 'hex')
+    data: audio
   });
 }
 
@@ -98,12 +108,19 @@ async function synthesizeXiaomi(request, config, fetchImpl) {
   });
   await assertOk(response, 'Xiaomi MiMo request failed');
   const data = await response.json();
+  const audioBase64 = data.choices?.[0]?.message?.audio?.data;
+  if (!audioBase64) throw new AppError('Xiaomi MiMo returned missing audio', { status: 502, code: 'provider_error' });
+  if (!/^[0-9a-z+/]+={0,2}$/iu.test(audioBase64)) {
+    throw new AppError('Xiaomi MiMo returned malformed audio', { status: 502, code: 'provider_error' });
+  }
+  const audio = Buffer.from(audioBase64, 'base64');
+  assertNonEmptyAudio(audio, 'Xiaomi MiMo returned empty audio');
   return writeAudio({
     provider: 'xiaomi',
     outputDir: config.outputDir,
     fileName: request.fileName || `speech.${format}`,
     contentType: format === 'mp3' ? 'audio/mpeg' : 'audio/wav',
-    data: Buffer.from(data.choices?.[0]?.message?.audio?.data || '', 'base64')
+    data: audio
   });
 }
 
@@ -113,9 +130,21 @@ async function synthesizeLocal(request, config, execFile) {
   const args = (config.args || []).map((arg) => String(arg)
     .replaceAll('{text}', request.text || '')
     .replaceAll('{output}', target));
-  const result = await execFile(config.executable, args, { timeout: config.timeoutMs || 30000 });
-  const data = Buffer.isBuffer(result?.stdout) ? result.stdout : Buffer.from(result?.stdout || '');
+  const writesOutput = (config.args || []).some((arg) => String(arg).includes('{output}'));
   await mkdir(path.dirname(target), { recursive: true });
+  const result = await execFile(config.executable, args, { timeout: config.timeoutMs || 30000 });
+  if (writesOutput) {
+    const bytes = await requireNonEmptyFile(target, 'missing audio artifact', 'empty audio artifact');
+    return {
+      provider: 'local',
+      kind: 'audio',
+      contentType: contentTypeFor(target),
+      path: target,
+      bytes
+    };
+  }
+  const data = Buffer.isBuffer(result?.stdout) ? result.stdout : Buffer.from(result?.stdout || '');
+  assertNonEmptyAudio(data, 'Local TTS returned empty stdout');
   await writeFile(target, data);
   return {
     provider: 'local',
@@ -123,6 +152,18 @@ async function synthesizeLocal(request, config, execFile) {
     contentType: contentTypeFor(target),
     path: target,
     bytes: data.byteLength
+  };
+}
+
+function dryRunSpeech(request) {
+  const text = request.text || '';
+  return {
+    provider: 'dry-run',
+    kind: 'audio',
+    contentType: 'text/plain',
+    text,
+    locale: request.locale || 'und',
+    bytes: Buffer.byteLength(text)
   };
 }
 
@@ -156,4 +197,25 @@ function requireConfig(config, keys) {
 async function assertOk(response, message) {
   if (response?.ok) return;
   throw new AppError(message, { status: response?.status || 502, code: 'provider_error' });
+}
+
+function assertNonEmptyAudio(data, message) {
+  if (Buffer.isBuffer(data) && data.byteLength > 0) return;
+  throw new AppError(message, { status: 502, code: 'provider_error' });
+}
+
+async function requireNonEmptyFile(file, missingMessage, emptyMessage) {
+  let fileStat;
+  try {
+    fileStat = await stat(file);
+  } catch (error) {
+    if (error.code === 'ENOENT') {
+      throw new AppError(missingMessage, { status: 502, code: 'provider_error', cause: error });
+    }
+    throw error;
+  }
+  if (fileStat.size === 0) {
+    throw new AppError(emptyMessage, { status: 502, code: 'provider_error' });
+  }
+  return fileStat.size;
 }

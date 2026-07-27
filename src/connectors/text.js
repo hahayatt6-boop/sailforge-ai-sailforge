@@ -1,4 +1,4 @@
-import { AppError, ValidationError } from '../lib/errors.js';
+import { AppError } from '../lib/errors.js';
 
 const STOP_WORDS = new Set(['a', 'an', 'and', 'for', 'of', 'the', 'to', 'with']);
 

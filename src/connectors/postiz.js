@@ -1,4 +1,4 @@
-import { AppError } from '../lib/errors.js';
+import { AppError, ValidationError } from '../lib/errors.js';
 
 export async function publishPost(request = {}, config = {}, fetchImpl = globalThis.fetch) {
   const normalized = {
@@ -9,8 +9,11 @@ export async function publishPost(request = {}, config = {}, fetchImpl = globalT
     assetUrls: Array.isArray(request.assetUrls) ? request.assetUrls : []
   };
 
-  if (config.dryRun !== false && (!config.baseUrl || !config.apiKey)) {
+  if (config.dryRun !== false) {
     return { provider: 'dry-run', status: 'draft', request: normalized };
+  }
+  if (!config.baseUrl || !config.apiKey) {
+    throw new ValidationError('Missing Postiz config: baseUrl and apiKey are required when dryRun is false');
   }
 
   const baseUrl = String(config.baseUrl).replace(/\/+$/u, '');
@@ -29,7 +32,7 @@ export async function publishPost(request = {}, config = {}, fetchImpl = globalT
     });
     await assertOk(response, 'Postiz upload failed');
     const data = await response.json();
-    uploaded.push(data.url || data.path || data.id || url);
+    uploaded.push(normalizeUpload(data, url));
   }
 
   const response = await fetchImpl(`${baseUrl}/posts`, {
@@ -57,4 +60,11 @@ export async function publishPost(request = {}, config = {}, fetchImpl = globalT
 async function assertOk(response, message) {
   if (response?.ok) return;
   throw new AppError(message, { status: response?.status || 502, code: 'postiz_error' });
+}
+
+function normalizeUpload(data, fallbackUrl) {
+  if (data?.id || data?.path) {
+    return { id: data.id, path: data.path };
+  }
+  return data?.url || fallbackUrl;
 }

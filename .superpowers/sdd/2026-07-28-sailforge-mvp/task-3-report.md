@@ -24,3 +24,15 @@ Status: Complete.
 
 - Remote providers were verified with contract-level request/response tests, not live credentials.
 - FFmpeg execution is covered through the configured command boundary; no real FFmpeg binary was invoked.
+
+## Review Fix Evidence
+
+- RED: `node --test test/connectors.test.js` failed, 6/14 passing and 8 failing, covering dry-run TTS, Postiz dry-run gating, local output artifact handling, FFmpeg artifact validation, remote audio validation, MiniMax default model, and Postiz uploaded asset shape.
+- GREEN: `node --test test/connectors.test.js` passed, 14/14 tests.
+- Full verification: `npm test` passed, 30/30 tests.
+- Check verification: `npm run check` passed, 30/30 tests.
+
+## Review Fix Concerns
+
+- Live external provider calls remain untested without credentials.
+- FFmpeg is still verified through the command boundary with a synthetic nonzero artifact, not a real render.

@@ -3,6 +3,7 @@ import { mkdir, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { promisify } from 'node:util';
 
+import { AppError } from '../lib/errors.js';
 import { resolveInside, safeFileName } from '../lib/files.js';
 
 const execFilePromise = promisify(nodeExecFile);
@@ -32,7 +33,7 @@ export async function renderVideo(request = {}, config = {}, dependencies = {}) 
       target
     ];
     await (dependencies.execFile || execFilePromise)(config.ffmpegPath, args, { timeout: config.timeoutMs || 120000 });
-    await ensureFile(target);
+    await requireNonEmptyFile(target);
     return { provider: 'ffmpeg', kind: 'video', format: 'mp4', path: target };
   }
 
@@ -53,11 +54,17 @@ function safeOutputPath(outputDir, fileName) {
   return resolveInside(outputDir, safeFileName(fileName));
 }
 
-async function ensureFile(file) {
+async function requireNonEmptyFile(file) {
+  let fileStat;
   try {
-    await stat(file);
+    fileStat = await stat(file);
   } catch (error) {
-    if (error.code !== 'ENOENT') throw error;
-    await writeFile(file, Buffer.alloc(0));
+    if (error.code === 'ENOENT') {
+      throw new AppError('missing video artifact', { status: 502, code: 'render_error', cause: error });
+    }
+    throw error;
+  }
+  if (fileStat.size === 0) {
+    throw new AppError('empty video artifact', { status: 502, code: 'render_error' });
   }
 }

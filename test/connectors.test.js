@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, stat } from 'node:fs/promises';
+import { mkdtemp, readFile, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -93,6 +93,64 @@ test('synthesizeSpeech maps Fish Audio request and writes binary audio safely', 
   assert.equal(await readFile(audio.path, 'utf8'), 'fish mp3');
 });
 
+test('synthesizeSpeech rejects empty remote audio responses', async () => {
+  const outputDir = await tempDir('sailforge-empty-audio-');
+
+  await assert.rejects(
+    () => synthesizeSpeech(
+      { text: 'Hello', fileName: 'empty.mp3' },
+      { provider: 'fish', apiKey: 'fish-key', outputDir },
+      { fetch: recordingFetch(response({ bytes: '' })) }
+    ),
+    /empty audio/
+  );
+  await assert.rejects(
+    () => synthesizeSpeech(
+      { text: 'Hello', fileName: 'empty.wav' },
+      { provider: 'minimax', apiKey: 'mini-key', outputDir },
+      { fetch: recordingFetch(response({ json: { data: {} } })) }
+    ),
+    /missing audio/
+  );
+  await assert.rejects(
+    () => synthesizeSpeech(
+      { text: 'Hello', fileName: 'empty.wav' },
+      { provider: 'xiaomi', apiKey: 'mimo-key', outputDir },
+      { fetch: recordingFetch(response({ json: { choices: [{ message: { audio: {} } }] } })) }
+    ),
+    /missing audio/
+  );
+  await assert.rejects(
+    () => synthesizeSpeech(
+      { text: 'Hello', fileName: 'bad.wav' },
+      { provider: 'minimax', apiKey: 'mini-key', outputDir },
+      { fetch: recordingFetch(response({ json: { data: { audio: 'not hex' } } })) }
+    ),
+    /malformed audio/
+  );
+  await assert.rejects(
+    () => synthesizeSpeech(
+      { text: 'Hello', fileName: 'bad.wav' },
+      { provider: 'xiaomi', apiKey: 'mimo-key', outputDir },
+      { fetch: recordingFetch(response({ json: { choices: [{ message: { audio: { data: 'not base64!' } } }] } })) }
+    ),
+    /malformed audio/
+  );
+});
+
+test('synthesizeSpeech returns deterministic dry-run audio when TTS is unconfigured', async () => {
+  const audio = await synthesizeSpeech({ text: 'Hello world', locale: 'en-US' });
+
+  assert.deepEqual(audio, {
+    provider: 'dry-run',
+    kind: 'audio',
+    contentType: 'text/plain',
+    text: 'Hello world',
+    locale: 'en-US',
+    bytes: 11
+  });
+});
+
 test('synthesizeSpeech maps MiniMax hex audio response', async () => {
   const outputDir = await tempDir('sailforge-minimax-');
   const fetchImpl = recordingFetch(response({
@@ -101,7 +159,7 @@ test('synthesizeSpeech maps MiniMax hex audio response', async () => {
 
   const audio = await synthesizeSpeech(
     { text: 'Hello', voiceId: 'voice-a', fileName: 'mini.wav' },
-    { provider: 'minimax', apiKey: 'mini-key', outputDir, model: 'speech-02-hd' },
+    { provider: 'minimax', apiKey: 'mini-key', outputDir },
     { fetch: fetchImpl }
   );
 
@@ -111,7 +169,7 @@ test('synthesizeSpeech maps MiniMax hex audio response', async () => {
     'Content-Type': 'application/json'
   });
   assert.deepEqual(fetchImpl.calls[0].body, {
-    model: 'speech-02-hd',
+    model: 'speech-2.8-turbo',
     text: 'Hello',
     stream: false,
     output_format: 'hex',
@@ -172,7 +230,8 @@ test('synthesizeSpeech local provider executes configured binary without shell i
   const calls = [];
   const execFile = async (file, args, options) => {
     calls.push({ file, args, options });
-    return { stdout: Buffer.from('local audio') };
+    await writeFile(path.join(outputDir, 'local.wav'), 'local artifact');
+    return { stdout: Buffer.from('ignored stdout') };
   };
 
   const audio = await synthesizeSpeech(
@@ -193,7 +252,42 @@ test('synthesizeSpeech local provider executes configured binary without shell i
       options: { timeout: 30000 }
     }
   ]);
-  assert.equal(await readFile(audio.path, 'utf8'), 'local audio');
+  assert.equal(await readFile(audio.path, 'utf8'), 'local artifact');
+});
+
+test('synthesizeSpeech local output mode requires a nonzero artifact at configured output path', async () => {
+  const outputDir = await tempDir('sailforge-local-empty-');
+
+  await assert.rejects(
+    () => synthesizeSpeech(
+      { text: 'Hello', fileName: 'local.wav' },
+      {
+        provider: 'local',
+        outputDir,
+        executable: '/usr/bin/say',
+        args: ['-o', '{output}', '{text}']
+      },
+      { execFile: async () => ({ stdout: Buffer.from('should not be written') }) }
+    ),
+    /missing audio artifact/
+  );
+});
+
+test('synthesizeSpeech local stdout mode writes stdout when no output placeholder is used', async () => {
+  const outputDir = await tempDir('sailforge-local-stdout-');
+  const audio = await synthesizeSpeech(
+    { text: 'Hello', fileName: 'stdout.wav' },
+    {
+      provider: 'local',
+      outputDir,
+      executable: '/usr/bin/tts',
+      args: ['{text}']
+    },
+    { execFile: async () => ({ stdout: Buffer.from('stdout audio') }) }
+  );
+
+  assert.equal(await readFile(audio.path, 'utf8'), 'stdout audio');
+  assert.equal(audio.bytes, 12);
 });
 
 test('renderVideo uses FFmpeg when configured and falls back to OpenCut manifest otherwise', async () => {
@@ -201,6 +295,7 @@ test('renderVideo uses FFmpeg when configured and falls back to OpenCut manifest
   const calls = [];
   const execFile = async (file, args, options) => {
     calls.push({ file, args, options });
+    await writeFile(path.join(outputDir, 'video.mp4'), 'mp4');
     return { stdout: Buffer.alloc(0) };
   };
   const rendered = await renderVideo(
@@ -265,6 +360,33 @@ test('renderVideo uses FFmpeg when configured and falls back to OpenCut manifest
   });
 });
 
+test('renderVideo rejects FFmpeg success when MP4 artifact is missing or empty', async () => {
+  const outputDir = await tempDir('sailforge-render-empty-');
+
+  await assert.rejects(
+    () => renderVideo(
+      { imagePath: '/tmp/frame.png', audioPath: '/tmp/voice.mp3', fileName: 'missing.mp4' },
+      { outputDir, ffmpegPath: '/usr/bin/ffmpeg' },
+      { execFile: async () => ({ stdout: Buffer.alloc(0) }) }
+    ),
+    /missing video artifact/
+  );
+
+  await assert.rejects(
+    () => renderVideo(
+      { imagePath: '/tmp/frame.png', audioPath: '/tmp/voice.mp3', fileName: 'empty.mp4' },
+      { outputDir, ffmpegPath: '/usr/bin/ffmpeg' },
+      {
+        execFile: async () => {
+          await writeFile(path.join(outputDir, 'empty.mp4'), '');
+          return { stdout: Buffer.alloc(0) };
+        }
+      }
+    ),
+    /empty video artifact/
+  );
+});
+
 test('publishPost returns deterministic dry-run receipt when Postiz is not configured', async () => {
   const receipt = await publishPost({
     content: 'Hello',
@@ -289,7 +411,7 @@ test('publishPost returns deterministic dry-run receipt when Postiz is not confi
 
 test('publishPost maps Postiz upload and post creation requests', async () => {
   const fetchImpl = recordingFetch((call) => response({
-    json: call === 1 ? { url: 'https://postiz.example/uploaded.mp4' } : { id: 'post-1' }
+    json: call === 1 ? { id: 'asset-1', path: '/uploads/video.mp4' } : { id: 'post-1' }
   }));
 
   const result = await publishPost(
@@ -301,7 +423,7 @@ test('publishPost maps Postiz upload and post creation requests', async () => {
       assetUrls: ['https://cdn.example/video.mp4'],
       type: 'schedule'
     },
-    { baseUrl: 'https://postiz.example/public/v1', apiKey: 'postiz-key' },
+    { dryRun: false, baseUrl: 'https://postiz.example/public/v1', apiKey: 'postiz-key' },
     fetchImpl
   );
 
@@ -321,7 +443,7 @@ test('publishPost maps Postiz upload and post creation requests', async () => {
     posts: [
       {
         integration: { id: 'ig-1' },
-        value: [{ content: 'Hello', image: ['https://postiz.example/uploaded.mp4'] }],
+        value: [{ content: 'Hello', image: [{ id: 'asset-1', path: '/uploads/video.mp4' }] }],
         settings: { __type: 'instagram', post_type: 'post' }
       }
     ]
@@ -331,4 +453,22 @@ test('publishPost maps Postiz upload and post creation requests', async () => {
     status: 'submitted',
     response: { id: 'post-1' }
   });
+});
+
+test('publishPost dryRun true never calls network and dryRun false requires config', async () => {
+  const fetchImpl = recordingFetch(response({ json: { id: 'unexpected' } }));
+
+  const dryRun = await publishPost(
+    { content: 'Hello', date: '2026-07-28T10:00:00.000Z' },
+    { dryRun: true, baseUrl: 'https://postiz.example/public/v1', apiKey: 'postiz-key' },
+    fetchImpl
+  );
+
+  assert.equal(fetchImpl.calls.length, 0);
+  assert.equal(dryRun.provider, 'dry-run');
+
+  await assert.rejects(
+    () => publishPost({ content: 'Hello' }, { dryRun: false }, fetchImpl),
+    /Missing Postiz config/
+  );
 });
