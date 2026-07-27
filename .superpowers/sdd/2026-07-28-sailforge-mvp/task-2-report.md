@@ -5,7 +5,7 @@ Complete.
 ## Changes
 
 - Added `src/materials.js` with `createMaterialService({ repository, filesDir })`.
-- Added `test/materials.test.js` covering upload metadata, URL records, notes, MediaCrawler list shapes, duplicate source URLs, rights defaults, safe duplicate upload names, and JSON-file imports.
+- Added `test/materials.test.js` covering upload metadata, URL records, notes, MediaCrawler list shapes, duplicate source URLs, rights defaults, safe duplicate upload names, JSON text imports, and filesystem-path rejection.
 
 ## TDD Evidence
 
