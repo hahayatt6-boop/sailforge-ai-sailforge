@@ -59,6 +59,14 @@ test('addUrl records source URLs with default rights review state', async () => 
   assert.deepEqual(material.rights, { status: 'needs_review', note: '' });
 });
 
+test('addUrl rejects non-http URL schemes', async () => {
+  const { service } = await createService();
+
+  for (const url of ['javascript:alert(1)', 'data:text/plain,hello', 'file:///tmp/crawler.json']) {
+    assert.throws(() => service.addUrl({ url }), /URL must use http or https/);
+  }
+});
+
 test('addNote stores text notes with default rights review state', async () => {
   const { service } = await createService();
   const material = await service.addNote({
@@ -129,6 +137,20 @@ test('importMediaCrawler skips duplicate source URLs already in the library', as
   );
 });
 
+test('importMediaCrawler rejects non-http source URL schemes', async () => {
+  const { service } = await createService();
+
+  await assert.rejects(
+    () => service.importMediaCrawler({
+      items: [
+        { url: 'https://social.example/post/1', title: 'Valid first' },
+        { url: 'javascript:alert(1)', title: 'Invalid second' }
+      ]
+    }),
+    /URL must use http or https/
+  );
+});
+
 test('upload file names do not overwrite earlier uploads with the same safe name', async () => {
   const { filesDir, service } = await createService();
 
@@ -141,14 +163,25 @@ test('upload file names do not overwrite earlier uploads with the same safe name
   assert.equal(await readFile(path.join(filesDir, second.file.name), 'utf8'), 'second');
 });
 
-test('importMediaCrawler accepts JSON files', async () => {
+test('importMediaCrawler accepts JSON text', async () => {
+  const { service } = await createService();
+
+  const result = await service.importMediaCrawler(
+    JSON.stringify({ list: [{ url: 'https://example.com/from-text' }] })
+  );
+
+  assert.equal(result.imported, 1);
+  assert.equal(result.materials[0].sourceUrl, 'https://example.com/from-text');
+});
+
+test('importMediaCrawler rejects filesystem paths', async () => {
   const { root, service } = await createService();
   const file = path.join(root, 'crawler.json');
   await mkdir(path.dirname(file), { recursive: true });
   await writeFile(file, JSON.stringify({ list: [{ url: 'https://example.com/from-file' }] }));
 
-  const result = await service.importMediaCrawler(file);
-
-  assert.equal(result.imported, 1);
-  assert.equal(result.materials[0].sourceUrl, 'https://example.com/from-file');
+  await assert.rejects(
+    () => service.importMediaCrawler(file),
+    /MediaCrawler import expects parsed JSON or JSON text/
+  );
 });

@@ -1,4 +1,4 @@
-import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { access, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import { ValidationError } from './lib/errors.js';
@@ -27,8 +27,8 @@ export function createMaterialService({ repository, filesDir }) {
     },
 
     addUrl(input) {
-      const url = normalizeUrl(objectInput(input).url);
       const urlInput = objectInput(input);
+      const url = normalizeUrl(urlInput.url);
 
       return repository.insert(collection, baseRecord('url', urlInput, {
         title: stringValue(urlInput.title) || url,
@@ -148,10 +148,12 @@ async function readCrawlerInput(input) {
     return input;
   }
 
-  const text = input.trimStart().startsWith('{') || input.trimStart().startsWith('[')
-    ? input
-    : await readFile(input, 'utf8');
-  return JSON.parse(text);
+  const text = input.trimStart();
+  if (!text.startsWith('{') && !text.startsWith('[')) {
+    throw new ValidationError('MediaCrawler import expects parsed JSON or JSON text');
+  }
+
+  return JSON.parse(input);
 }
 
 async function availableFileName(filesDir, name) {
@@ -211,8 +213,14 @@ function normalizeOptionalUrl(value) {
 
   try {
     const url = new URL(text);
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+      throw new ValidationError('URL must use http or https');
+    }
     return url.href;
-  } catch {
+  } catch (error) {
+    if (error instanceof ValidationError) {
+      throw error;
+    }
     throw new ValidationError('Invalid URL');
   }
 }
