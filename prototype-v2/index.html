@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111a31">
+    <title>SailForge V2 产品原型</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="prototype-banner">
+      <strong>V2 设计原型</strong>
+      <span>示例数据 · 不连接真实店铺 · 2026-07-29</span>
+    </div>
+
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#workbench" aria-label="返回今日工作台">
+          <span class="brand-mark">S</span>
+          <span>SailForge<small>跨境发布控制台</small></span>
+        </a>
+
+        <nav class="main-nav" aria-label="V2 主导航">
+          <p>经营工作流</p>
+          <button class="nav-item active" data-view="workbench">今日工作台 <span>2</span></button>
+          <button class="nav-item" data-view="products">产品中心 <span>12</span></button>
+          <button class="nav-item" data-view="launches">发布任务 <span>4</span></button>
+          <button class="nav-item" data-view="automation">自动化</button>
+          <p>经营反馈</p>
+          <button class="nav-item" data-view="efficiency">效能与成本</button>
+          <button class="nav-item" data-view="intelligence">市场情报 <span>7</span></button>
+        </nav>
+
+        <div class="workspace-card">
+          <div class="avatar">海</div>
+          <div><strong>海拓增长团队</strong><small>Growth 试用版</small></div>
+          <button aria-label="打开工作区设置">设置</button>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">WEDNESDAY · JUL 29</p>
+            <h1 id="page-title">今日工作台</h1>
+          </div>
+          <div class="top-actions">
+            <button class="quiet-button" data-view-jump="intelligence">7 条新情报</button>
+            <button class="primary-button" data-view-jump="launches">创建发布任务</button>
+          </div>
+        </header>
+
+        <section class="view active" id="workbench-view">
+          <div class="decision-hero">
+            <div class="hero-copy">
+              <p class="eyebrow light">TODAY'S DECISION</p>
+              <h2>雨季通勤冲锋衣已准备好，确认后将发布到 3 个平台。</h2>
+              <p>系统已完成英文、日文和德文内容包。TikTok 仍需要你确认商业音乐授权，其他步骤可自动完成。</p>
+              <div class="hero-actions">
+                <button class="light-button" data-view-jump="launches">审核并确认发布</button>
+                <button class="ghost-button" data-view-jump="efficiency">查看成本明细</button>
+              </div>
+            </div>
+            <div class="hero-product">
+              <img src="./assets/commuter-shell-jacket.png" alt="深蓝色可折叠雨衣与收纳袋">
+              <div>
+                <span class="status-tag ready">准备度 86%</span>
+                <strong>雨季通勤冲锋衣</strong>
+                <small>Shopify · SKU RJ-2407 · 库存 386</small>
+              </div>
+            </div>
+          </div>
+
+          <section class="section-block">
+            <div class="section-heading">
+              <div><p class="eyebrow">PLATFORM READINESS</p><h2>这次能发到哪里，还需要你做什么</h2></div>
+              <button class="text-button" data-view-jump="launches">查看完整任务</button>
+            </div>
+            <div class="readiness-table" role="table" aria-label="平台发布准备度">
+              <div class="table-row table-header" role="row">
+                <span role="columnheader">平台</span><span role="columnheader">准备度</span><span role="columnheader">系统已完成</span><span role="columnheader">需要你处理</span><span role="columnheader">预计发布</span>
+              </div>
+              <div class="table-row" role="row">
+                <strong role="cell">Instagram Reels</strong><span role="cell"><b class="score good">100%</b></span><span role="cell">画面、字幕、文案、话题</span><span role="cell">无需操作</span><span role="cell">今天 18:30</span>
+              </div>
+              <div class="table-row" role="row">
+                <strong role="cell">YouTube Shorts</strong><span role="cell"><b class="score good">100%</b></span><span role="cell">标题、描述、字幕、封面</span><span role="cell">无需操作</span><span role="cell">今天 19:00</span>
+              </div>
+              <div class="table-row warning-row" role="row">
+                <strong role="cell">TikTok</strong><span role="cell"><b class="score warn">58%</b></span><span role="cell">画面、字幕、商品链接</span><span role="cell"><button class="inline-action">确认商业音乐</button></span><span role="cell">阻塞中</span>
+              </div>
+            </div>
+          </section>
+
+          <div class="summary-grid">
+            <section class="summary-panel">
+              <div class="panel-kicker"><span>效能</span><strong>预计节省 3 小时 42 分</strong></div>
+              <div class="split-metric"><div><small>总完成时间</small><strong>18 分钟</strong><span>上次同类任务 31 分钟</span></div><div><small>人工操作</small><strong>6 分钟</strong><span>其余 12 分钟自动完成</span></div></div>
+              <button class="text-button" data-view-jump="efficiency">查看瓶颈与优化建议</button>
+            </section>
+            <section class="summary-panel">
+              <div class="panel-kicker"><span>成本</span><strong>预计现金成本 ¥8.64</strong></div>
+              <div class="cost-bar" aria-label="预计成本构成"><span style="width:42%"></span><span style="width:31%"></span><span style="width:17%"></span><span style="width:10%"></span></div>
+              <ul class="legend-list"><li><i class="legend model"></i>模型与翻译 ¥3.62</li><li><i class="legend voice"></i>语音 ¥2.68</li><li><i class="legend render"></i>渲染 ¥1.47</li><li><i class="legend channel"></i>平台 ¥0.87</li></ul>
+              <button class="text-button" data-view-jump="efficiency">调整预算与模型</button>
+            </section>
+            <section class="summary-panel intelligence-preview">
+              <div class="panel-kicker"><span>情报</span><strong>发现 3 条可行动信号</strong></div>
+              <ol><li><b>需求上升</b><span>“轻便但能挡暴雨”在日本评论中出现 14 次</span></li><li><b>潜在客户</b><span>2 位户外用品采购者询问批量价格</span></li><li><b>负向反馈</b><span>德国用户担心尺码偏小，建议补充尺码对照</span></li></ol>
+              <button class="text-button" data-view-jump="intelligence">进入情报中心</button>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="products-view">
+          <div class="page-intro">
+            <div><p class="eyebrow">PRODUCT SOURCE OF TRUTH</p><h2>产品、来源和店铺状态统一维护</h2><p>通过授权 API、导入文件或用户提供的商品链接同步，不采集受限账户数据。</p></div>
+            <div class="intro-actions"><button class="secondary-button">导入产品</button><button class="primary-button" id="connect-store">连接 Shopify</button></div>
+          </div>
+
+          <div class="source-strip" aria-label="产品来源连接状态">
+            <div><span class="source-dot connected"></span><strong>Shopify</strong><small>12 个商品 · 3 分钟前同步</small></div>
+            <div><span class="source-dot pending"></span><strong>1688</strong><small>2 个授权链接 · 价格待核验</small></div>
+            <div><span class="source-dot connected"></span><strong>本地产品表</strong><small>8 个商品 · 昨天导入</small></div>
+            <button class="text-button">管理来源</button>
+          </div>
+
+          <div class="product-layout">
+            <section class="product-list-panel">
+              <div class="list-toolbar"><label class="search-label">搜索产品<input value="" placeholder="名称、SKU 或来源"></label><select aria-label="筛选产品状态"><option>全部状态</option><option>可发布</option><option>需处理</option></select></div>
+              <div class="product-list">
+                <button class="product-row selected">
+                  <img src="./assets/commuter-shell-jacket.png" alt="">
+                  <span><strong>雨季通勤冲锋衣</strong><small>RJ-2407 · Shopify / 1688</small></span><b class="status-tag ready">可发布</b><em>库存 386</em>
+                </button>
+                <button class="product-row">
+                  <span class="product-swatch sand">杯</span>
+                  <span><strong>便携恒温咖啡杯</strong><small>CM-1182 · Shopify</small></span><b class="status-tag review">需补授权</b><em>库存 74</em>
+                </button>
+                <button class="product-row">
+                  <span class="product-swatch green">包</span>
+                  <span><strong>城市轻量通勤包</strong><small>BG-0319 · 本地导入</small></span><b class="status-tag sync">待同步</b><em>库存未知</em>
+                </button>
+              </div>
+            </section>
+
+            <section class="product-detail-panel">
+              <div class="product-title-row">
+                <img src="./assets/commuter-shell-jacket.png" alt="深蓝色可折叠雨衣">
+                <div><span class="status-tag ready">商品健康度 92</span><h2>雨季通勤冲锋衣</h2><p>轻量防水，可折叠收纳，适合城市通勤。</p></div>
+                <button class="secondary-button" data-view-jump="launches">创建发布任务</button>
+              </div>
+
+              <div class="fact-grid">
+                <div><small>销售价</small><strong>US$ 49.00</strong><span>毛利率估算 61%</span></div>
+                <div><small>采购成本</small><strong>¥ 58.00</strong><span>1688 授权链接</span></div>
+                <div><small>总库存</small><strong>386</strong><span>3 个尺码 · 2 个仓库</span></div>
+                <div><small>目标市场</small><strong>美国 / 日本 / 德国</strong><span>已生成 3 种语言事实</span></div>
+              </div>
+
+              <div class="detail-columns">
+                <div>
+                  <div class="subheading"><h3>来源与映射</h3><button class="text-button">查看变更记录</button></div>
+                  <div class="mapping-list">
+                    <div><span class="source-dot connected"></span><p><strong>Shopify 商品</strong><small>gid://shopify/Product/9182407 · 已自动同步</small></p><b>正常</b></div>
+                    <div><span class="source-dot pending"></span><p><strong>1688 采购链接</strong><small>用户授权链接 · 最近核验 12 小时前</small></p><b>待确认运费</b></div>
+                    <div><span class="source-dot connected"></span><p><strong>内容素材</strong><small>4 张图片 · 2 段视频 · 商用权已确认</small></p><b>完整</b></div>
+                  </div>
+                </div>
+                <div class="optimization-box">
+                  <p class="eyebrow">OPTIMIZATION</p>
+                  <h3>发布前建议修正 2 项</h3>
+                  <ul><li><b>尺码信息</b><span>德国评论集中询问欧码对照，建议补充 EU 尺码表。</span><button>应用建议</button></li><li><b>防水表述</b><span>供应资料仅支持“防泼水”，不建议使用“暴雨级防水”。</span><button>修正文案</button></li></ul>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="launches-view">
+          <div class="page-intro">
+            <div><p class="eyebrow">LAUNCH MISSION CONTROL</p><h2>一次确认，完成一个产品的全球发布</h2><p>清楚展示系统自动完成、仍需人工处理、预计成本和发布结果。</p></div>
+            <button class="primary-button">新建任务</button>
+          </div>
+
+          <div class="mission-header">
+            <div class="mission-product"><img src="./assets/commuter-shell-jacket.png" alt=""><div><span>任务 SF-0729-04</span><h2>雨季通勤冲锋衣 · 夏季雨季推广</h2><p>美国、日本、德国 · 3 个平台 · 9 个内容变体</p></div></div>
+            <div class="mission-progress"><span><b>3</b>/5 步完成</span><div><i style="width:68%"></i></div><small>等待 1 项人工确认</small></div>
+          </div>
+
+          <div class="mission-layout">
+            <section class="mission-main">
+              <div class="step-strip" aria-label="发布任务步骤">
+                <button class="done">1 产品</button><button class="done">2 内容包</button><button class="current">3 平台准备</button><button>4 审核</button><button>5 分发</button>
+              </div>
+              <div class="section-heading compact"><div><p class="eyebrow">PLATFORM CHECK</p><h2>平台准备情况</h2></div><span class="status-tag review">1 项阻塞</span></div>
+              <div class="platform-cards">
+                <article>
+                  <div class="platform-head"><strong>Instagram Reels</strong><span class="status-tag ready">可发布</span></div>
+                  <div class="preview-frame"><img src="./assets/commuter-shell-jacket.png" alt=""><span>EN · 00:18</span></div>
+                  <dl><div><dt>系统完成</dt><dd>视频、字幕、文案、UTM 链接</dd></div><div><dt>需要你做</dt><dd>无需操作</dd></div><div><dt>计划</dt><dd>今天 18:30</dd></div></dl>
+                  <button class="secondary-button">预览内容</button>
+                </article>
+                <article class="blocked">
+                  <div class="platform-head"><strong>TikTok</strong><span class="status-tag review">需确认</span></div>
+                  <div class="preview-frame"><img src="./assets/commuter-shell-jacket.png" alt=""><span>JA · 00:16</span></div>
+                  <dl><div><dt>系统完成</dt><dd>视频、字幕、商品链接、日文文案</dd></div><div><dt>需要你做</dt><dd>确认商业音乐可用于品牌内容</dd></div><div><dt>计划</dt><dd>确认后 10 分钟内</dd></div></dl>
+                  <button class="primary-button" id="music-confirm">确认音乐授权</button>
+                </article>
+                <article>
+                  <div class="platform-head"><strong>YouTube Shorts</strong><span class="status-tag ready">可发布</span></div>
+                  <div class="preview-frame"><img src="./assets/commuter-shell-jacket.png" alt=""><span>DE · 00:22</span></div>
+                  <dl><div><dt>系统完成</dt><dd>视频、标题、说明、字幕、封面</dd></div><div><dt>需要你做</dt><dd>无需操作</dd></div><div><dt>计划</dt><dd>今天 19:00</dd></div></dl>
+                  <button class="secondary-button">预览内容</button>
+                </article>
+              </div>
+            </section>
+
+            <aside class="approval-panel">
+              <p class="eyebrow">FINAL CHECK</p><h2>确认本次发布</h2>
+              <div class="approval-summary"><div><span>预计现金成本</span><strong>¥8.64</strong></div><div><span>预计完成时间</span><strong>18 分钟</strong></div><div><span>人工操作时间</span><strong>6 分钟</strong></div></div>
+              <label class="check-row"><input type="checkbox" checked>商品事实与价格已核对</label>
+              <label class="check-row"><input type="checkbox" checked>素材具备商业使用权</label>
+              <label class="check-row"><input type="checkbox">TikTok 音乐授权已确认</label>
+              <button class="primary-button wide" disabled id="approve-launch">确认并按计划分发</button>
+              <p class="approval-note">确认后系统将按计划创建平台草稿。发布失败时不会自动重复提交，将先通知你处理。</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="automation-view">
+          <div class="page-intro">
+            <div><p class="eyebrow">AUTOMATION PLAYBOOKS</p><h2>把成熟做法变成自动运行的发布方案</h2><p>材料到位后自动执行；只有预算超限、事实冲突或平台阻塞时才请求确认。</p></div>
+            <button class="primary-button">新建自动化</button>
+          </div>
+
+          <div class="automation-grid">
+            <section class="automation-list">
+              <article class="automation-item active">
+                <div class="automation-status"><span></span><b>运行中</b></div>
+                <div><h3>新品 72 小时全球首发</h3><p>Shopify 新商品上架后生成三语内容包，工作日 10:00 提交审核。</p><small>下次检查：今天 17:00 · 已运行 12 次</small></div>
+                <button class="secondary-button">查看</button>
+              </article>
+              <article class="automation-item">
+                <div class="automation-status"><span></span><b>运行中</b></div>
+                <div><h3>高意向评论跟进</h3><p>发现批量采购、代理或报价意向时，汇总线索并请求人工确认。</p><small>今天新增 2 条线索 · 已运行 38 次</small></div>
+                <button class="secondary-button">查看</button>
+              </article>
+              <article class="automation-item paused">
+                <div class="automation-status"><span></span><b>已暂停</b></div>
+                <div><h3>低库存内容暂停</h3><p>库存低于 30 时暂停未发布内容，并通知产品负责人。</p><small>暂停原因：等待 Shopify 库存权限</small></div>
+                <button class="secondary-button">修复连接</button>
+              </article>
+            </section>
+
+            <aside class="playbook-detail">
+              <p class="eyebrow">PLAYBOOK MEMORY</p><h2>新品 72 小时全球首发</h2>
+              <div class="memory-stats"><div><strong>12</strong><span>累计运行</span></div><div><strong>91%</strong><span>无需返工</span></div><div><strong>3.4h</strong><span>平均节省</span></div></div>
+              <h3>系统记住了什么</h3>
+              <ol class="memory-list"><li><span>01</span><p><strong>日本市场开头更直接</strong><small>用户连续 5 次删除品牌铺垫，改为使用场景开头。</small></p></li><li><span>02</span><p><strong>德国市场默认补充尺寸表</strong><small>带尺寸表的内容审核通过率由 64% 提升到 92%。</small></p></li><li><span>03</span><p><strong>单次预算超过 ¥12 时暂停</strong><small>优先切换本地语音，仍超限则请求人工确认。</small></p></li></ol>
+              <button class="text-button">编辑运行规则</button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="efficiency-view">
+          <div class="page-intro">
+            <div><p class="eyebrow">EFFICIENCY & COST</p><h2>每一次发布花了多久、多少钱，哪里还能优化</h2><p>实验成本和现金支出分开呈现，避免模型调用掩盖真正的人力瓶颈。</p></div>
+            <select aria-label="选择统计周期"><option>最近 30 天</option><option>最近 7 天</option><option>本季度</option></select>
+          </div>
+
+          <div class="headline-metrics">
+            <div><small>完成发布任务</small><strong>46</strong><span class="positive">较上月 +18%</span></div>
+            <div><small>平均总耗时</small><strong>24 分钟</strong><span class="positive">减少 11 分钟</span></div>
+            <div><small>平均现金成本</small><strong>¥9.18</strong><span class="positive">下降 14%</span></div>
+            <div><small>一次审核通过率</small><strong>78%</strong><span class="positive">提升 9 个百分点</span></div>
+          </div>
+
+          <div class="analytics-grid">
+            <section class="analytics-panel">
+              <div class="section-heading compact"><div><p class="eyebrow">TIME BREAKDOWN</p><h2>任务耗时构成</h2></div><span>共 18 分钟</span></div>
+              <div class="timeline-chart" aria-label="雨季通勤冲锋衣任务耗时">
+                <div><span>商品事实核对</span><i><b style="width:22%"></b></i><strong>4 分</strong></div>
+                <div><span>内容与翻译</span><i><b style="width:39%"></b></i><strong>7 分</strong></div>
+                <div><span>语音与渲染</span><i><b style="width:28%"></b></i><strong>5 分</strong></div>
+                <div><span>人工审核</span><i><b style="width:11%"></b></i><strong>2 分</strong></div>
+              </div>
+              <div class="insight-callout"><strong>最大优化机会：商品事实核对</strong><p>1688 运费字段连续 4 次需要人工确认。完成官方授权后，预计每个任务再节省 3–4 分钟。</p></div>
+            </section>
+
+            <section class="analytics-panel">
+              <div class="section-heading compact"><div><p class="eyebrow">CASH COST</p><h2>现金成本构成</h2></div><span>本月 ¥422.28</span></div>
+              <div class="cost-donut">
+                <div class="donut" aria-label="成本构成环形图"><span><strong>¥9.18</strong><small>每任务</small></span></div>
+                <ul><li><i class="legend model"></i><span>模型与翻译</span><b>42% · ¥177.36</b></li><li><i class="legend voice"></i><span>语音</span><b>29% · ¥122.46</b></li><li><i class="legend render"></i><span>渲染</span><b>19% · ¥80.23</b></li><li><i class="legend channel"></i><span>平台与存储</span><b>10% · ¥42.23</b></li></ul>
+              </div>
+              <div class="budget-row"><span>本月预算使用</span><i><b style="width:70%"></b></i><strong>¥422 / ¥600</strong></div>
+            </section>
+          </div>
+
+          <section class="section-block experiment-section">
+            <div class="section-heading"><div><p class="eyebrow">EXPERIMENT COST</p><h2>实验成本没有消失，只是被单独记录</h2></div><button class="text-button">导出成本账单</button></div>
+            <div class="experiment-table">
+              <div class="table-row table-header"><span>实验</span><span>目标</span><span>已用样本</span><span>现金成本</span><span>人工时间</span><span>当前结论</span></div>
+              <div class="table-row"><strong>日文开头 A/B</strong><span>提高 3 秒留存</span><span>12 / 20</span><span>¥31.80</span><span>48 分钟</span><b class="status-tag sync">收集中</b></div>
+              <div class="table-row"><strong>Fish vs 本地 TTS</strong><span>控制语音成本</span><span>20 / 20</span><span>¥18.40</span><span>35 分钟</span><b class="status-tag ready">采用本地优先</b></div>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="intelligence-view">
+          <div class="page-intro">
+            <div><p class="eyebrow">MARKET INTELLIGENCE</p><h2>把发布结果变成产品优化和客户机会</h2><p>评论、表现与线索围绕产品汇总；线索只有在人工确认后才进入跟进流程。</p></div>
+            <button class="secondary-button">设置情报规则</button>
+          </div>
+
+          <div class="intelligence-tabs" role="tablist" aria-label="情报分类">
+            <button class="active" role="tab">总览 <span>7</span></button><button role="tab">需求信号 <span>3</span></button><button role="tab">评论舆情 <span>2</span></button><button role="tab">客户线索 <span>2</span></button>
+          </div>
+
+          <div class="signal-grid">
+            <section class="signal-panel sentiment-panel">
+              <div class="section-heading compact"><div><p class="eyebrow">VOICE OF CUSTOMER</p><h2>评论与需求信号</h2></div><span>326 条评论</span></div>
+              <div class="sentiment-summary"><div><strong>68%</strong><span>正向</span></div><div><strong>21%</strong><span>中性</span></div><div><strong>11%</strong><span>负向</span></div></div>
+              <div class="topic-list">
+                <div><span>轻便收纳</span><i><b style="width:88%"></b></i><strong>84 次</strong><em class="positive">正向</em></div>
+                <div><span>防雨能力</span><i><b style="width:62%"></b></i><strong>59 次</strong><em class="positive">正向</em></div>
+                <div><span>尺码偏小</span><i><b style="width:37%"></b></i><strong>35 次</strong><em class="negative">负向</em></div>
+                <div><span>批量采购</span><i><b style="width:15%"></b></i><strong>14 次</strong><em>机会</em></div>
+              </div>
+              <div class="insight-callout"><strong>建议更新商品信息</strong><p>德国市场“尺码偏小”在两周内上升 24%。建议补充 EU 尺码表，并在下一次德文内容中主动说明。</p><button class="text-button">创建优化任务</button></div>
+            </section>
+
+            <section class="signal-panel performance-panel">
+              <div class="section-heading compact"><div><p class="eyebrow">CONTENT SIGNAL</p><h2>内容表现</h2></div><span>最近 14 天</span></div>
+              <div class="performance-chart" aria-label="平台互动率趋势">
+                <div class="chart-axis"><span>8%</span><span>6%</span><span>4%</span><span>2%</span><span>0</span></div>
+                <div class="plot-area"><i class="grid g1"></i><i class="grid g2"></i><i class="grid g3"></i><i class="grid g4"></i><div class="line-series instagram"><b style="left:5%;bottom:32%"></b><b style="left:30%;bottom:50%"></b><b style="left:55%;bottom:45%"></b><b style="left:80%;bottom:72%"></b></div><div class="line-series tiktok"><b style="left:5%;bottom:18%"></b><b style="left:30%;bottom:38%"></b><b style="left:55%;bottom:60%"></b><b style="left:80%;bottom:56%"></b></div></div>
+              </div>
+              <div class="chart-legend"><span><i class="dot ig"></i>Instagram 6.7%</span><span><i class="dot tk"></i>TikTok 5.8%</span></div>
+              <p class="performance-note">“折叠后放入通勤包”的使用场景，比纯商品展示的平均完播率高 31%。</p>
+            </section>
+          </div>
+
+          <section class="lead-section">
+            <div class="section-heading"><div><p class="eyebrow">QUALIFIED LEADS</p><h2>待确认的客户线索</h2><p>系统只整理公开或已授权互动中的商业意向，不自动发送消息。</p></div><span class="status-tag review">2 条待确认</span></div>
+            <div class="lead-table">
+              <div class="table-row table-header"><span>线索</span><span>来源</span><span>意向信号</span><span>匹配产品</span><span>建议动作</span><span></span></div>
+              <div class="table-row"><strong>NordPeak Retail</strong><span>YouTube 评论</span><span>询问 200 件批发价与德国交付</span><span>雨季通勤冲锋衣</span><span>交给销售确认资质</span><button class="primary-button small">确认线索</button></div>
+              <div class="table-row"><strong>Urban Trek Tokyo</strong><span>Instagram 私信授权导入</span><span>询问日本地区代理合作</span><span>雨季通勤冲锋衣</span><span>发送合作资料前人工审核</span><button class="primary-button small">确认线索</button></div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>

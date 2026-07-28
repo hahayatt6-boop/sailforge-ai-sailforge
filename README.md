@@ -6,6 +6,8 @@ SailForge（出海内容工坊）是面向跨境中小团队的本地优先内�
 
 - [V2 产品需求文档](docs/prd-v2.md)
 - [原型设计稿与页面索引](docs/prototype.md)
+- [V2 可点击设计原型](prototype-v2/README.md)
+- [V2 原型审核报告](docs/prototype-v2-audit.md)
 - [市场与投资可行性尽调报告](docs/diligence/sailforge-market-diligence.html)
 - [MVP 技术设计](docs/superpowers/specs/2026-07-28-sailforge-mvp-design.md)
 
