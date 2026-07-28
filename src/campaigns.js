@@ -165,8 +165,10 @@ async function selectedMaterials(repository, ids) {
 }
 
 function ttsConfig(campaign, config) {
-  if (campaign.ttsProvider) return { ...(config.tts || {}), provider: campaign.ttsProvider };
-  return config.tts || {};
+  const requested = campaign.ttsProvider;
+  if (!requested) return config.tts || {};
+  const providerConfig = config.tts?.[requested] || config.tts || {};
+  return { ...providerConfig, provider: requested };
 }
 
 function toClip(material) {

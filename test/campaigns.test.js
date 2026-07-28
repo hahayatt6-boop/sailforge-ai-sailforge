@@ -150,3 +150,29 @@ test('campaign publication forwards rendered MP4 files as local Postiz upload in
   assert.deepEqual(calls.publish[0].assetUrls, []);
   assert.deepEqual(calls.publish[0].assetPaths, ['/tmp/launch.mp4']);
 });
+
+test('campaign chooses the matching configured TTS provider', async () => {
+  const configs = [];
+  const { materials, service } = await createService({
+    connectorConfig: {
+      tts: {
+        fish: { provider: 'fish', apiKey: 'fish-key', outputDir: '/tmp/audio' },
+        minimax: { provider: 'minimax', apiKey: 'mini-key', outputDir: '/tmp/audio' }
+      }
+    },
+    synthesizeSpeech: async (_request, config) => {
+      configs.push(config);
+      return { provider: config.provider, kind: 'audio', bytes: 1 };
+    }
+  });
+  const campaign = await service.create({
+    title: 'Japanese launch',
+    locales: ['ja-JP'],
+    materialIds: [materials[0].id],
+    ttsProvider: 'minimax'
+  });
+
+  await service.run(campaign.id);
+
+  assert.deepEqual(configs, [{ provider: 'minimax', apiKey: 'mini-key', outputDir: '/tmp/audio' }]);
+});
