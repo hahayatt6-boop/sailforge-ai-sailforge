@@ -404,7 +404,8 @@ test('publishPost returns deterministic dry-run receipt when Postiz is not confi
       platform: 'instagram',
       integrationId: 'ig-1',
       date: '2026-07-28T10:00:00.000Z',
-      assetUrls: ['https://cdn.example/video.mp4']
+      assetUrls: ['https://cdn.example/video.mp4'],
+      assetPaths: []
     }
   });
 });
@@ -453,6 +454,37 @@ test('publishPost maps Postiz upload and post creation requests', async () => {
     status: 'submitted',
     response: { id: 'post-1' }
   });
+});
+
+test('publishPost uploads local media before creating a Postiz post', async () => {
+  const root = await tempDir('sailforge-postiz-file-');
+  const localVideo = path.join(root, 'launch.mp4');
+  await writeFile(localVideo, 'video bytes');
+  const calls = [];
+  const fetchImpl = async (url, options) => {
+    calls.push({ url, options });
+    return response({ json: calls.length === 1 ? { id: 'asset-file', path: '/uploads/launch.mp4' } : [{ postId: 'post-1' }] });
+  };
+
+  await publishPost(
+    {
+      content: 'Hello',
+      platform: 'instagram',
+      integrationId: 'ig-1',
+      date: '2026-07-28T10:00:00.000Z',
+      assetPaths: [localVideo]
+    },
+    { dryRun: false, baseUrl: 'https://postiz.example/public/v1', apiKey: 'postiz-key' },
+    fetchImpl
+  );
+
+  assert.equal(calls[0].url, 'https://postiz.example/public/v1/upload');
+  assert.equal(calls[0].options.headers.Authorization, 'postiz-key');
+  assert.ok(calls[0].options.body instanceof FormData);
+  assert.equal(calls[0].options.body.get('file').name, 'launch.mp4');
+  assert.deepEqual(JSON.parse(calls[1].options.body).posts[0].value[0].image, [
+    { id: 'asset-file', path: '/uploads/launch.mp4' }
+  ]);
 });
 
 test('publishPost dryRun true never calls network and dryRun false requires config', async () => {

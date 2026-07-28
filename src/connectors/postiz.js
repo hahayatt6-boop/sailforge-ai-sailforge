@@ -1,3 +1,6 @@
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+
 import { AppError, ValidationError } from '../lib/errors.js';
 
 export async function publishPost(request = {}, config = {}, fetchImpl = globalThis.fetch) {
@@ -6,7 +9,8 @@ export async function publishPost(request = {}, config = {}, fetchImpl = globalT
     platform: request.platform || 'instagram',
     integrationId: request.integrationId || '',
     date: new Date(request.date || Date.now()).toISOString(),
-    assetUrls: Array.isArray(request.assetUrls) ? request.assetUrls : []
+    assetUrls: Array.isArray(request.assetUrls) ? request.assetUrls : [],
+    assetPaths: Array.isArray(request.assetPaths) ? request.assetPaths : []
   };
 
   if (config.dryRun !== false) {
@@ -33,6 +37,19 @@ export async function publishPost(request = {}, config = {}, fetchImpl = globalT
     await assertOk(response, 'Postiz upload failed');
     const data = await response.json();
     uploaded.push(normalizeUpload(data, url));
+  }
+  for (const filePath of normalized.assetPaths) {
+    const file = await readFile(filePath);
+    const form = new FormData();
+    form.append('file', new Blob([file]), path.basename(filePath));
+    const response = await fetchImpl(`${baseUrl}/upload`, {
+      method: 'POST',
+      headers: { Authorization: config.apiKey },
+      body: form,
+      signal: AbortSignal.timeout(config.timeoutMs || 30000)
+    });
+    await assertOk(response, 'Postiz upload failed');
+    uploaded.push(normalizeUpload(await response.json(), filePath));
   }
 
   const response = await fetchImpl(`${baseUrl}/posts`, {
