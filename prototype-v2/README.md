@@ -10,7 +10,7 @@
 4. [自动化](screenshots/04-automation.png)：定时运行、确认节点、系统记忆和待审核任务。
 5. [成本预算](screenshots/05-cost-budget.png)：预算上限、实验成本、资金成本、TTS 服务商对比和节省建议。
 6. [效能分析](screenshots/06-efficiency-analysis.png)：系统执行、人工等待、人工操作、流程瓶颈和打磨记忆。
-7. [情报中心总览](screenshots/07-intelligence-overview.png)：舆情趋势、平台表现、评论需求和反馈闭环。
+7. [情报中心 · 舆情洞察](screenshots/07-intelligence-overview.png)：声量与情绪变化、异常事件、风险简报、应对任务和发布验证。
 8. [情报中心 · 客户线索](screenshots/08-intelligence-leads.png)：线索漏斗、意向证据、建议动作和 CRM/飞书交接。
 9. [情报中心 · 评论需求](screenshots/09-intelligence-comment-demand.png)：评论聚类、代表性证据、需求优先级和下一轮内容任务。
 
