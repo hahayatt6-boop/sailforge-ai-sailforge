@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101a32">
+    <title>SailForge · 出海内容工坊</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#overview" aria-label="SailForge 首页"><span class="brand-mark">S</span><span>SailForge<small>出海内容工坊</small></span></a>
+        <nav aria-label="主导航">
+          <button class="nav-item active" data-view="overview"><span>◈</span>总览</button>
+          <button class="nav-item" data-view="materials"><span>▣</span>素材库</button>
+          <button class="nav-item" data-view="campaigns"><span>✦</span>内容活动</button>
+          <button class="nav-item" data-view="review"><span>✓</span>待审核</button>
+          <button class="nav-item" data-view="settings"><span>⚙</span>连接设置</button>
+        </nav>
+        <div class="sidebar-note"><span class="pulse"></span><span>本地工作区<br><small>素材与密钥分离存放</small></span></div>
+      </aside>
+      <main>
+        <header class="topbar">
+          <div><p class="eyebrow" id="today"></p><h1 id="page-title">内容总览</h1></div>
+          <div class="top-actions"><span class="status-pill" id="health-status">正在连接</span><button class="primary" data-action="new-campaign">新建活动 <span>＋</span></button></div>
+        </header>
+        <div id="toast" role="status" aria-live="polite"></div>
+
+        <section class="view active" id="overview-view">
+          <div class="hero">
+            <div><p class="eyebrow">FROM SOURCE TO GLOBAL SOCIAL</p><h2>把一个好素材，变成多国都能听懂的内容。</h2><p>导入自有素材或趋势线索，生成多语言脚本、配音、视频草稿，再经过一次审核后发布。</p><button class="primary" data-action="new-campaign">开始第一条内容 <span>→</span></button></div>
+            <div class="hero-orbit" aria-hidden="true"><div class="orbit-center">S</div><span class="orb orb-a">文案</span><span class="orb orb-b">语音</span><span class="orb orb-c">发布</span></div>
+          </div>
+          <div class="metric-grid" id="metrics"></div>
+          <div class="panel-grid two-one">
+            <section class="panel"><div class="panel-head"><div><p class="eyebrow">RECENT CAMPAIGNS</p><h3>最近活动</h3></div><button class="text-button" data-view-link="campaigns">查看全部</button></div><div id="recent-campaigns" class="list"></div></section>
+            <section class="panel"><div class="panel-head"><div><p class="eyebrow">NEXT STEP</p><h3>下一步</h3></div></div><div id="next-step" class="next-step"></div></section>
+          </div>
+        </section>
+
+        <section class="view" id="materials-view">
+          <div class="section-intro"><div><p class="eyebrow">MATERIAL LIBRARY</p><h2>素材库</h2><p>只放你有权使用的自有素材、产品信息和趋势参考。MediaCrawler 结果作为参考线索导入，不会被自动转载。</p></div></div>
+          <div class="panel-grid material-grid">
+            <section class="panel form-panel"><h3>添加产品信息</h3><form id="note-form"><label>内容<textarea name="text" required placeholder="例如：这款冲锋衣可折叠收纳，适合雨天通勤。"></textarea></label><label>标题（可选）<input name="title" placeholder="产品卖点"></label><button class="primary" type="submit">保存信息</button></form></section>
+            <section class="panel form-panel"><h3>添加网页参考</h3><form id="url-form"><label>链接<input name="url" type="url" required placeholder="https://..."></label><label>标题（可选）<input name="title" placeholder="趋势或产品链接"></label><button class="secondary" type="submit">添加链接</button></form></section>
+            <section class="panel form-panel"><h3>上传文件</h3><form id="upload-form"><label class="drop-zone">选择视频、图片或音频<input name="file" type="file" required><small>文件直接保存在本地工作区</small></label><label>语言（可选）<input name="locale" placeholder="en-US"></label><button class="secondary" type="submit">上传素材</button></form></section>
+          </div>
+          <section class="panel crawler-panel"><div><p class="eyebrow">OPTIONAL IMPORT</p><h3>导入 MediaCrawler JSON</h3><p>粘贴已导出的 JSON；SailForge 会保存来源和权利状态，重复来源会自动跳过。</p></div><form id="crawler-form"><textarea name="json" required placeholder='{"items":[{"url":"https://...","desc":"..."}]}'></textarea><button class="secondary" type="submit">导入线索</button></form></section>
+          <section class="panel"><div class="panel-head"><div><p class="eyebrow">LIBRARY</p><h3>全部素材</h3></div><span class="count" id="material-count"></span></div><div class="material-list" id="materials-list"></div></section>
+        </section>
+
+        <section class="view" id="campaigns-view">
+          <div class="section-intro"><div><p class="eyebrow">CAMPAIGN STUDIO</p><h2>内容活动</h2><p>选择目标市场与配音引擎。没有填写云端密钥时，系统会以可审核的草稿模式运行。</p></div></div>
+          <section class="panel form-panel campaign-form"><h3>新建活动</h3><form id="campaign-form"><div class="form-columns"><label>活动名称<input name="title" required placeholder="雨季通勤冲锋衣"></label><label>内容主题<input name="topic" placeholder="雨季通勤装备"></label></div><label>产品事实（每行一条）<textarea name="facts" placeholder="轻量防水&#10;可折叠收纳&#10;适合城市通勤"></textarea></label><div class="form-columns"><label>目标市场（逗号分隔）<input name="locales" value="en-US" placeholder="en-US, ja-JP, de-DE"></label><label>配音引擎<select name="ttsProvider"><option value="">草稿模式（无需密钥）</option><option value="fish">Fish Audio</option><option value="minimax">MiniMax</option><option value="xiaomi">小米 MiMo</option><option value="local">本地 TTS</option></select></label></div><fieldset><legend>选择素材</legend><div class="material-picker" id="material-picker"></div></fieldset><button class="primary" type="submit">创建活动 <span>→</span></button></form></section>
+          <section class="panel"><div class="panel-head"><div><p class="eyebrow">WORK QUEUE</p><h3>活动队列</h3></div></div><div class="campaign-list" id="campaigns-list"></div></section>
+        </section>
+
+        <section class="view" id="review-view">
+          <div class="section-intro"><div><p class="eyebrow">HUMAN CHECKPOINT</p><h2>待审核</h2><p>只有经过人工审核的活动才能进入发布动作。</p></div></div><div id="review-list" class="review-grid"></div>
+        </section>
+
+        <section class="view" id="settings-view">
+          <div class="section-intro"><div><p class="eyebrow">CONNECTION SETTINGS</p><h2>连接设置</h2><p>密钥只从服务器环境变量读取，界面不会显示或保存明文。</p></div></div><div class="panel"><div class="provider-grid" id="provider-status"></div></div><section class="panel form-panel"><h3>工作区默认值</h3><form id="settings-form"><label>默认市场（逗号分隔）<input name="defaultMarkets" placeholder="en-US, ja-JP"></label><button class="secondary" type="submit">保存默认值</button></form></section>
+        </section>
+      </main>
+    </div>
+    <dialog id="publish-dialog"><form method="dialog" id="publish-form"><button class="dialog-close" value="cancel" aria-label="关闭">×</button><p class="eyebrow">PUBLISH HANDOFF</p><h2>准备发布</h2><p id="publish-campaign-name"></p><input type="hidden" name="campaignId"><label>平台<select name="platform"><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="youtube">YouTube</option><option value="linkedin">LinkedIn</option><option value="x">X</option><option value="facebook">Facebook</option></select></label><label>Postiz 账号 ID<input name="integrationId" required placeholder="来自 Postiz Integrations"></label><label>发布时间<select name="type"><option value="draft">先存为草稿</option><option value="now">立即发布</option><option value="schedule">定时发布</option></select></label><label>定时（可选）<input name="date" type="datetime-local"></label><button class="primary" value="submit">确认发布</button></form></dialog>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

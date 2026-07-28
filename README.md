@@ -1,0 +1,61 @@
+# SailForge
+
+SailForge（出海内容工坊）是面向跨境中小团队的本地优先内容运营工作台：将自有素材和合规趋势线索，转成多语言脚本、可切换的 TTS、视频草稿、人工审核与多平台发布动作。
+
+## 第一版已包含
+
+- 素材库：文本、URL、二进制文件和 MediaCrawler JSON 导入；保留来源、语言和权利状态。
+- 活动工作流：`草稿 → 处理中 → 待审核 → 已审核 → 已发布`，失败后可重试。
+- 语音适配：Fish Audio、MiniMax、小米 MiMo、本地 TTS；同一活动无需改数据结构即可切换。
+- 视频输出：配置 FFmpeg 时生成竖屏 MP4；未配置时导出 OpenCut hand-off JSON，方便手工微调。
+- 分发：通过 Postiz 上传本地视频或远程素材并创建帖子；默认 dry-run，避免误发。
+- 中文浏览器工作台与 JSON/文件本地持久化；无需数据库或运行时依赖。
+
+## 启动
+
+需要 Node.js 22 或更新版本。
+
+```bash
+git clone https://github.com/hahayatt6-boop/sailforge-ai-sailforge.git
+cd sailforge-ai-sailforge
+cp .env.example .env
+npm start
+```
+
+打开 `http://localhost:3000`。首次使用不配置任何密钥也可完成完整的“素材 → 多语言草稿 → 审核 → dry-run 发布”演示闭环。
+
+数据默认保存在 `data/`，其中 `data/db.json` 保存工作区记录，`data/files/` 保存上传素材与生成产物；这些文件不会被 Git 提交。
+
+## 典型操作
+
+1. 在“素材库”新增产品卖点、拥有使用权的图片/视频，或导入 MediaCrawler 导出的 JSON。
+2. 在“内容活动”填写主题、目标市场和素材，选择配音引擎后创建活动。
+3. 点击“生成草稿”，查看每个市场的 hook、脚本、caption 和产物。
+4. 在“待审核”确认内容；审核通过前，系统拒绝发布请求。
+5. 选择平台和 Postiz integration ID。默认只创建本地回执；确认 `POSTIZ_DRY_RUN=false` 后才会调用 Postiz。
+
+## 连接器配置
+
+把需要的值写入 `.env`（不要提交这个文件）。详见 [连接器说明](docs/connectors.md)。
+
+- Fish Audio：`FISH_AUDIO_API_KEY`、`FISH_AUDIO_VOICE_ID`
+- MiniMax：`MINIMAX_API_KEY`、`MINIMAX_VOICE_ID`
+- 小米 MiMo：`XIAOMI_MIMO_API_KEY`、`XIAOMI_MIMO_VOICE_ID`
+- 本地 TTS：`LOCAL_TTS_EXECUTABLE`、`LOCAL_TTS_ARGS`
+- 视频渲染：`FFMPEG_PATH`
+- Postiz：`POSTIZ_BASE_URL`、`POSTIZ_API_KEY`、`POSTIZ_DRY_RUN=false`
+
+## 合规边界
+
+- MediaCrawler 在 SailForge 中仅作为 JSON 导入边界，未嵌入或分发其代码。请在使用前独立核对其许可证、平台规则及当地法律。
+- 导入趋势参考不会自动取得商业转载权。发布前请在素材库中确认权利状态。
+- Fish Audio、MiniMax、小米 MiMo、Postiz 的账户、价格、许可和平台审核规则由各自服务商管理；生产商用前请复核对应条款。
+
+## 验证
+
+```bash
+npm test
+npm run check
+```
+
+测试包括持久化与路径安全、MediaCrawler 规范化、四类 TTS 请求、FFmpeg/OpenCut 产物验证、Postiz 上传/草稿行为、活动状态机、HTTP API 和从素材到发布回执的端到端闭环。
