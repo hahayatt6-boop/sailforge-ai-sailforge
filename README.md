@@ -2,6 +2,13 @@
 
 SailForge（出海内容工坊）是面向跨境中小团队的本地优先内容运营工作台：将自有素材和合规趋势线索，转成多语言脚本、可切换的 TTS、视频草稿、人工审核与多平台发布动作。
 
+## 产品与设计文档
+
+- [V2 产品需求文档](docs/prd-v2.md)
+- [原型设计稿与页面索引](docs/prototype.md)
+- [市场与投资可行性尽调报告](docs/diligence/sailforge-market-diligence.html)
+- [MVP 技术设计](docs/superpowers/specs/2026-07-28-sailforge-mvp-design.md)
+
 ## 第一版已包含
 
 - 素材库：文本、URL、二进制文件和 MediaCrawler JSON 导入；保留来源、语言和权利状态。
@@ -47,7 +54,7 @@ npm start
 
 ## 合规边界
 
-- MediaCrawler 在 SailForge 中仅作为 JSON 导入边界，未嵌入或分发其代码。请在使用前独立核对其许可证、平台规则及当地法律。
+- MediaCrawler 当前明确禁止商业用途，因此不作为 SailForge 商业版依赖、数据源或分发组件。第一版界面中的 JSON 导入仅为实验原型；商业 MVP 只接受用户自有导出、官方 API 或取得商业授权的数据。
 - 导入趋势参考不会自动取得商业转载权。发布前请在素材库中确认权利状态。
 - Fish Audio、MiniMax、小米 MiMo、Postiz 的账户、价格、许可和平台审核规则由各自服务商管理；生产商用前请复核对应条款。
 
