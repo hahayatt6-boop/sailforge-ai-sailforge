@@ -5,6 +5,8 @@ SailForge（出海内容工坊）是面向跨境中小团队的本地优先内�
 ## 产品与设计文档
 
 - [V2 产品需求文档](docs/prd-v2.md)
+- [Shopify、语音与主动 Agent 方案（评审稿）](docs/architecture/shopify-voice-agent-plan.md)
+- [Agent Runtime 可交互架构图（方案）](docs/architecture/sailforge-agent-runtime.html)
 - [原型设计稿与页面索引](docs/prototype.md)
 - [V2 高保真设计基准](prototype-v2/README.md)
 - [V2 原型审核报告](docs/prototype-v2-audit.md)
@@ -15,7 +17,7 @@ SailForge（出海内容工坊）是面向跨境中小团队的本地优先内�
 
 - 素材库：文本、URL、二进制文件和 MediaCrawler JSON 导入；保留来源、语言和权利状态。
 - 活动工作流：`草稿 → 处理中 → 待审核 → 已审核 → 已发布`，失败后可重试。
-- 语音适配：Fish Audio、MiniMax、小米 MiMo、本地 TTS；同一活动无需改数据结构即可切换。
+- TTS/配音适配：Fish Audio、MiniMax、小米 MiMo、本地 TTS；同一活动无需改数据结构即可切换。
 - 视频输出：配置 FFmpeg 时生成竖屏 MP4；未配置时导出 OpenCut hand-off JSON，方便手工微调。
 - 分发：通过 Postiz 上传本地视频或远程素材并创建帖子；默认 dry-run，避免误发。
 - 中文浏览器工作台与 JSON/文件本地持久化；无需数据库或运行时依赖。
