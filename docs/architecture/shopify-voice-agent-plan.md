@@ -1,10 +1,12 @@
 # SailForge Shopify、语音与主动 Agent 方案
 
-> 状态：V2 技术方案评审稿
+> 状态：Phase 3 连接器参考方案
 > 版本：V1.0
 > 更新日期：2026-07-29
 > 关联产品文档：[SailForge V2 产品需求文档](../prd-v2.md)
 > 可交互架构图：[SailForge Agent Runtime](sailforge-agent-runtime.html)
+
+> 2026-07-30 范围决策：Shopify 已从首期基座和 MVP 中移除。当前优先实现 [Agent-first 业务架构](agent-first-business-architecture.md) 与 [Agent-first 技术架构](agent-first-technical-architecture.md)。本文件仅保留为 Phase 3 Shopify Connector、Sidekick 与 Storefront MCP 的设计参考。
 
 ## 1. 决策摘要
 

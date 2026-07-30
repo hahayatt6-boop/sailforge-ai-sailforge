@@ -6,7 +6,13 @@
 > 产品名：SailForge  
 > GitHub 仓库：`sailforge-ai-sailforge`
 
-配套技术方案：[Shopify、语音与主动 Agent 方案](architecture/shopify-voice-agent-plan.md)
+> 2026-07-30 范围决策：首期先建设 Agent-first 平台基座，Shopify 延后为 Phase 3 可插拔连接器。本文中既有 Shopify 需求保留为长期产品目标，不再作为首期 MVP 前置条件。
+
+配套架构：
+
+- [Agent-first 业务架构](architecture/agent-first-business-architecture.md)
+- [Agent-first 技术架构](architecture/agent-first-technical-architecture.md)
+- [Shopify、语音与主动 Agent 方案（后续连接器参考）](architecture/shopify-voice-agent-plan.md)
 
 ## 1. 产品摘要
 
@@ -84,8 +90,8 @@ V2 主导航：
 
 ### 5.1 首次发布
 
-1. 用户连接 Shopify 店铺、导入采购商品或手工创建产品。
-2. SailForge 建立产品主档，关联采购源、店铺商品和内容素材。
+1. 用户导入采购商品、提供商品链接或手工创建产品；Phase 3 可再连接 Shopify。
+2. SailForge 建立与渠道无关的产品主档，关联采购源、内容素材和后续商业平台映射。
 3. 用户选择目标市场和发布平台。
 4. 系统检查账号连接、素材规格、语言、权限和平台限制。
 5. 系统显示预计生成版本数、总耗时、实验成本和资金成本。
@@ -202,9 +208,9 @@ V2 主导航：
 
 不得假定系统可以绕过登录、验证码、平台权限或反爬限制。
 
-#### FR-PRODUCT-003 Shopify 同步
+#### FR-PRODUCT-003 Shopify 同步（Phase 3）
 
-通过用户授权的 Shopify 连接同步：
+该能力不属于首期 MVP。Phase 3 通过用户授权的 Shopify Connector 同步：
 
 - Products 与 Variants
 - SKU
@@ -721,7 +727,7 @@ MVP 支持站内审核。后续可扩展：
 
 1. 发布任务驾驶舱和五阶段引导。
 2. 六个平台的准备矩阵和责任清单。
-3. 产品主档、用户链接导入和 Shopify 单店同步。
+3. 与渠道无关的产品主档、用户链接与 JSON/CSV 导入。
 4. 商品、素材和发布任务的关联。
 5. Fish Audio、MiniMax、小米和本地 TTS 统一适配层。
 6. 文案、TTS、FFmpeg/OpenCut hand-off、审核和 Postiz dry-run/发布闭环。
@@ -750,6 +756,7 @@ MVP 允许通过 JSON/CSV 导入或模拟连接器展示完整产品闭环，但
 - 自动归因到真实销售收入。
 - 无人工监督的产品需求自动更新。
 - 多租户计费、复杂权限和代扣模型费用。
+- Shopify 安装、单店同步、商品写入、Sidekick Extension 和 Storefront MCP。
 
 ## 11. MVP 验收场景
 
@@ -841,9 +848,9 @@ MVP 验证阶段重点关注：
 2. 引导式发布任务和平台准备矩阵。
 3. 内容生成适配器和阶段指标。
 4. 审核、分发和发布手册。
-5. Shopify 单店授权、商品映射、只读同步、Webhook 和定时校准。
-6. 语音 TaskDraft、风险分级、预算保护和站内确认。
-7. Shopify 商品草稿写入、操作回执和可恢复 Agent Run。
-8. 自动化调度、主动 Agent L0–L2 和可解释记忆。
-9. 情报、评论需求和客户线索的导入式 MVP。
-10. 第三方数据、实时语音与通知连接器。
+5. 语音 TaskDraft、风险分级、预算保护和站内确认。
+6. 自动化调度、主动 Agent L0–L2 和可解释记忆。
+7. 情报、评论需求和客户线索的导入式 MVP。
+8. 第三方数据、实时语音与通知连接器。
+9. Phase 3：Shopify 单店授权、商品映射、只读同步、Webhook 和定时校准。
+10. Phase 3：Shopify 商品草稿写入、操作回执和可恢复 Agent Run。
