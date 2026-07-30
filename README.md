@@ -1,12 +1,26 @@
 # SailForge
 
-SailForge（出海内容工坊）是面向跨境中小团队的本地优先内容运营工作台：将自有素材和合规趋势线索，转成多语言脚本、可切换的 TTS、视频草稿、人工审核与多平台发布动作。
+SailForge 是面向已有订单的中小型 Shopify 独立站经营者的增长运营智能体：根据真实商品、库存和订单数据发现增长机会，在预算和人工确认约束下完成多语言内容营销，并把流量、评论、线索和订单结果反馈到下一轮经营决策。
+
+当前仓库中的第一版代码仍是本地优先内容运营原型；后续产品与技术演进以 V3 设计文档为准。
+
+## 产品与设计文档
+
+- [V3 Shopify 增长运营智能体产品设计（当前决策基准）](docs/superpowers/specs/2026-07-30-shopify-growth-agent-v3-design.md)
+- [V2 产品需求文档](docs/prd-v2.md)
+- [Shopify、语音与主动 Agent 方案（评审稿）](docs/architecture/shopify-voice-agent-plan.md)
+- [Agent Runtime 可交互架构图（方案）](docs/architecture/sailforge-agent-runtime.html)
+- [原型设计稿与页面索引](docs/prototype.md)
+- [V2 高保真设计基准](prototype-v2/README.md)
+- [V2 原型审核报告](docs/prototype-v2-audit.md)
+- [市场与投资可行性尽调报告](docs/diligence/sailforge-market-diligence.html)
+- [MVP 技术设计](docs/superpowers/specs/2026-07-28-sailforge-mvp-design.md)
 
 ## 第一版已包含
 
 - 素材库：文本、URL、二进制文件和 MediaCrawler JSON 导入；保留来源、语言和权利状态。
 - 活动工作流：`草稿 → 处理中 → 待审核 → 已审核 → 已发布`，失败后可重试。
-- 语音适配：Fish Audio、MiniMax、小米 MiMo、本地 TTS；同一活动无需改数据结构即可切换。
+- TTS/配音适配：Fish Audio、MiniMax、小米 MiMo、本地 TTS；同一活动无需改数据结构即可切换。
 - 视频输出：配置 FFmpeg 时生成竖屏 MP4；未配置时导出 OpenCut hand-off JSON，方便手工微调。
 - 分发：通过 Postiz 上传本地视频或远程素材并创建帖子；默认 dry-run，避免误发。
 - 中文浏览器工作台与 JSON/文件本地持久化；无需数据库或运行时依赖。
@@ -47,7 +61,7 @@ npm start
 
 ## 合规边界
 
-- MediaCrawler 在 SailForge 中仅作为 JSON 导入边界，未嵌入或分发其代码。请在使用前独立核对其许可证、平台规则及当地法律。
+- MediaCrawler 当前明确禁止商业用途，因此不作为 SailForge 商业版依赖、数据源或分发组件。第一版界面中的 JSON 导入仅为实验原型；商业 MVP 只接受用户自有导出、官方 API 或取得商业授权的数据。
 - 导入趋势参考不会自动取得商业转载权。发布前请在素材库中确认权利状态。
 - Fish Audio、MiniMax、小米 MiMo、Postiz 的账户、价格、许可和平台审核规则由各自服务商管理；生产商用前请复核对应条款。
 

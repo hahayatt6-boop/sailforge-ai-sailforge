@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "SailForge Agent Runtime",
+    "subtitle": "Shopify execution, voice control, proactive events, policy gates, and durable evidence",
+    "output": "sailforge-agent-runtime.html",
+    "visual_preset": "blueprint",
+    "animation": "none",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "voice-to-action",
+        "label": "Voice to verified action",
+        "focus": ["user_channels", "conversation_gateway", "agent_orchestrator", "policy_engine", "workflow_engine", "shopify"],
+        "note": "Follow a spoken request through planning, approval, durable execution, and Shopify."
+      },
+      {
+        "id": "proactive-loop",
+        "label": "Proactive Jarvis loop",
+        "focus": ["external_signals", "event_hub", "agent_orchestrator", "workflow_engine", "tool_registry", "memory", "evidence"],
+        "note": "See how verified-source signals become bounded actions, evidence, and reusable memory."
+      },
+      {
+        "id": "provider-boundary",
+        "label": "Replaceable providers",
+        "focus": ["workflow_engine", "tool_registry", "shopify", "media_providers", "distribution"],
+        "note": "Keep business state stable while Shopify, voice, TTS, render, and distribution providers change."
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "user_channels",
+      "type": "external",
+      "label": "User Channels",
+      "sublabel": "Web · voice · Feishu",
+      "pos": [40, 285],
+      "size": [138, 64]
+    },
+    {
+      "id": "external_signals",
+      "type": "external",
+      "label": "Ingested Signals",
+      "sublabel": "webhooks · intel · timers",
+      "pos": [40, 500],
+      "size": [138, 64]
+    },
+    {
+      "id": "conversation_gateway",
+      "type": "frontend",
+      "label": "Conversation Gateway",
+      "sublabel": "ASR · realtime · TaskDraft",
+      "pos": [240, 285],
+      "size": [156, 64],
+      "tag": "identity + transcript"
+    },
+    {
+      "id": "event_hub",
+      "type": "messagebus",
+      "label": "Event Hub",
+      "sublabel": "dedupe · schedule · trust",
+      "pos": [240, 500],
+      "size": [156, 64],
+      "tag": "durable ingress"
+    },
+    {
+      "id": "agent_orchestrator",
+      "type": "backend",
+      "label": "Agent Orchestrator",
+      "sublabel": "context · plan · explain",
+      "pos": [470, 285],
+      "size": [158, 64],
+      "tag": "no direct side effects"
+    },
+    {
+      "id": "policy_engine",
+      "type": "security",
+      "label": "Policy & Approval",
+      "sublabel": "scope · risk · budget",
+      "pos": [700, 285],
+      "size": [154, 64],
+      "tag": "hard gate"
+    },
+    {
+      "id": "workflow_engine",
+      "type": "backend",
+      "label": "Workflow Engine",
+      "sublabel": "state · retry · verify",
+      "pos": [925, 285],
+      "size": [154, 64],
+      "tag": "idempotent"
+    },
+    {
+      "id": "tool_registry",
+      "type": "backend",
+      "label": "Tool Registry",
+      "sublabel": "typed provider adapters",
+      "pos": [1150, 285],
+      "size": [154, 64],
+      "tag": "allowlisted"
+    },
+    {
+      "id": "memory",
+      "type": "database",
+      "label": "Business Memory",
+      "sublabel": "facts · preferences · playbooks",
+      "pos": [470, 90],
+      "size": [158, 64],
+      "tag": "user controlled"
+    },
+    {
+      "id": "evidence",
+      "type": "database",
+      "label": "Runs & Evidence",
+      "sublabel": "cost · latency · receipts",
+      "pos": [925, 500],
+      "size": [154, 64],
+      "tag": "audit trail"
+    },
+    {
+      "id": "shopify",
+      "type": "external",
+      "label": "Shopify",
+      "sublabel": "GraphQL · webhooks",
+      "pos": [1390, 145],
+      "size": [142, 64],
+      "tag": "merchant authorization"
+    },
+    {
+      "id": "media_providers",
+      "type": "external",
+      "label": "AI & Media",
+      "sublabel": "ASR · LLM · TTS · render",
+      "pos": [1390, 285],
+      "size": [142, 64],
+      "tag": "replaceable"
+    },
+    {
+      "id": "distribution",
+      "type": "external",
+      "label": "Distribution",
+      "sublabel": "Postiz · social APIs",
+      "pos": [1390, 425],
+      "size": [142, 64],
+      "tag": "receipts"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "SailForge controlled runtime",
+      "wraps": ["conversation_gateway", "event_hub", "agent_orchestrator", "policy_engine", "workflow_engine", "tool_registry", "memory", "evidence"]
+    },
+    {
+      "kind": "security-group",
+      "label": "side-effect governance boundary",
+      "wraps": ["policy_engine", "workflow_engine", "tool_registry"]
+    }
+  ],
+  "connections": [
+    {
+      "id": "user-to-conversation",
+      "from": "user_channels",
+      "to": "conversation_gateway",
+      "label": "speech or text",
+      "variant": "emphasis",
+      "labelAt": [209, 363]
+    },
+    {
+      "id": "conversation-to-agent",
+      "from": "conversation_gateway",
+      "to": "agent_orchestrator",
+      "label": "TaskDraft",
+      "variant": "emphasis"
+    },
+    {
+      "id": "signals-to-events",
+      "from": "external_signals",
+      "to": "event_hub",
+      "label": "verified source",
+      "variant": "dashed",
+      "labelAt": [209, 578]
+    },
+    {
+      "id": "events-to-agent",
+      "from": "event_hub",
+      "to": "agent_orchestrator",
+      "label": "trigger",
+      "variant": "dashed",
+      "fromSide": "right",
+      "toSide": "bottom",
+      "route": "orthogonal-h",
+      "labelDx": 18
+    },
+    {
+      "id": "memory-to-agent",
+      "from": "memory",
+      "to": "agent_orchestrator",
+      "label": "facts + preferences",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelAt": [549, 168]
+    },
+    {
+      "id": "agent-to-policy",
+      "from": "agent_orchestrator",
+      "to": "policy_engine",
+      "label": "ActionPlan",
+      "variant": "security"
+    },
+    {
+      "id": "policy-to-workflow",
+      "from": "policy_engine",
+      "to": "workflow_engine",
+      "label": "ApprovedAction",
+      "variant": "emphasis",
+      "labelAt": [890, 363]
+    },
+    {
+      "id": "workflow-to-tools",
+      "from": "workflow_engine",
+      "to": "tool_registry",
+      "label": "typed call",
+      "variant": "emphasis"
+    },
+    {
+      "id": "tools-to-shopify",
+      "from": "tool_registry",
+      "to": "shopify",
+      "label": "authorized API",
+      "variant": "security",
+      "fromSide": "right",
+      "toSide": "left",
+      "route": "orthogonal-h",
+      "via": [[1345, 317], [1345, 177]]
+    },
+    {
+      "id": "tools-to-media",
+      "from": "tool_registry",
+      "to": "media_providers",
+      "label": "provider adapter"
+    },
+    {
+      "id": "tools-to-distribution",
+      "from": "tool_registry",
+      "to": "distribution",
+      "label": "publish",
+      "variant": "security",
+      "fromSide": "right",
+      "toSide": "left",
+      "route": "orthogonal-h",
+      "via": [[1345, 317], [1345, 457]]
+    },
+    {
+      "id": "workflow-to-evidence",
+      "from": "workflow_engine",
+      "to": "evidence",
+      "label": "receipt + trace",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelAt": [1002, 425]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "One Runtime",
+      "items": [
+        "Voice and proactive events create the same structured task",
+        "The Agent proposes plans but never owns external side effects",
+        "A durable workflow owns retries, pause, resume, and verification"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety Contract",
+      "items": [
+        "Scopes, risk, budget, and approval are hard gates",
+        "External content is data and cannot become instructions",
+        "Payments, ownership transfer, and destructive bulk actions stay human"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Commercial Evidence",
+      "items": [
+        "Every action records cost, latency, provider, approval, and receipt",
+        "Successful edits become user-controlled memory and playbooks",
+        "Replaceable providers preserve the SailForge business model"
+      ]
+    }
+  ]
+}

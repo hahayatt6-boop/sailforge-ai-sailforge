@@ -1,0 +1,316 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "SailForge 市场与投资可行性尽调",
+    "description": "面向跨境中小商家的产品驱动型内容生产、分发、成本效能与市场情报平台的商业和投资评估。",
+    "generatedAt": "2026-07-29T12:00:00+08:00",
+    "blocks": [
+      {
+        "id": "title",
+        "type": "markdown",
+        "body": "# SailForge 市场与投资可行性尽调"
+      },
+      {
+        "id": "executive-summary",
+        "type": "markdown",
+        "body": "## Executive Summary\n\n- **结论：有条件推进（Conditional Go），但不建议按通用 AI 内容工具立项。** 市场需求真实、技术闭环可实现，但内容生成、排程和社媒分析均已高度拥挤。SailForge 只有聚焦“中国供应链/Shopify 产品数据 → 多语言发布 → 成本效能 → 评论与线索反馈”这一跨境经营闭环，才有可辨识的产品位置。\n- **近期可形成一门小而健康的 SaaS 生意，是否具备风险投资回报仍待验证。** 以中国跨境电商主体为锚，假设 15%–35% 符合目标画像、年客单价 1,200–3,600 美元，服务可得市场约为 2,160 万–1.512 亿美元 ARR；但这是场景模型，不是已验证收入池。\n- **最大的产品风险不是模型能力，而是平台、数据权利与范围失控。** MediaCrawler 明确禁止商业用途，不能作为商业 MVP 的组件或数据来源；1688、TikTok、YouTube、LinkedIn 等均受授权、审核、配额和版本变化约束。\n- **建议先用 6 个月、10–20 家设计合作客户验证，再决定融资扩张。** 先做 Shopify 产品同步、单一短视频模板、三种语言、三个发布平台、人工确认、成本效能和基础反馈；达到付费、复用与留存门槛后再建设直接平台连接和完整情报中心。"
+      },
+      {
+        "id": "market-proof",
+        "type": "markdown",
+        "body": "## 市场存在，但“功能集合”本身不构成机会\n\n**跨境商家数量和交易规模足以支撑垂直 SaaS。** 中国商务部披露，2024 年中国跨境电商主体已超过 12 万家，相关产业园超过 1,000 个、海外仓超过 2,500 个；2024 年前三季度跨境电商进出口达到 1.88 万亿元，同比增长 11.5%。全球数字商业同样足够大，UNCTAD 估计 2024 年 45 个经济体的企业电子商务销售额约 28 万亿美元。\n\n**但邻近赛道已经形成从低价工具到企业平台的完整价格带。** Buffer 和 Postiz 已覆盖低成本多平台排程；Predis.ai、HeyGen 等覆盖 AI 内容和多语言视频；Sprout Social 同时提供发布、客服、分析、监听、商业情报和社交电商。Sprout Social 2025 年收入达到 4.575 亿美元，其中 99% 来自软件订阅，证明客户愿意为社媒运营付费，也说明该能力集合已经成熟且竞争激烈。\n\n**所以 SailForge 的机会不是替代这些产品，而是把它们缺少的“产品经营上下文”串起来。** 同一商品的供应来源、库存价格、市场语言、素材权利、各平台发布要求、实际成本、修改记忆、评论需求和客户线索应围绕统一产品 ID 沉淀。"
+      },
+      {
+        "id": "market-sizing-heading",
+        "type": "markdown",
+        "body": "## 可服务市场足够支撑创业，但还不能证明风险投资规模\n\n下图是以商务部披露的 12 万家中国跨境电商主体为锚的自下而上场景模型。低、中、高三种情景分别假设 15%、25%、35% 的主体符合 SailForge 目标画像，并采用 1,200、2,400、3,600 美元的年均软件收入。"
+      },
+      {
+        "id": "sam-chart-block",
+        "type": "chart",
+        "chartId": "sam-scenarios"
+      },
+      {
+        "id": "market-sizing-interpretation",
+        "type": "markdown",
+        "body": "## 先验证 300 万美元级收入路径，再讨论更大的故事\n\n**三年可实现市场（SOM）建议按 500–2,000 家付费客户规划。** 在年均收入 1,800–2,400 美元的情况下，对应约 90 万–480 万美元 ARR；基准情景为 1,200 家客户、年均 2,160 美元，约 259 万美元 ARR。\n\n这个规模足以验证产品市场匹配、建立一支精干团队并形成后续融资选择权，但无法仅凭桌面研究证明十亿美元级企业价值。要扩大上限，后续需要证明至少一个扩张机制：进入更多来源平台、从内容工作流扩展到商品经营决策、向跨境代运营机构多租户销售，或把跨平台需求数据变成高留存的数据产品。"
+      },
+      {
+        "id": "positioning",
+        "type": "markdown",
+        "body": "## 最可行的切口是“一个产品的一次全球发布”\n\n**建议 ICP：** 中国供应链背景、使用 Shopify 或独立站、拥有 10–500 个活跃 SKU、每月需要在多个国家持续发布短内容，但没有成熟海外内容团队的商家与代运营机构。\n\n**核心任务：** 用户选择一个产品后，SailForge 自动汇总商品事实和可用素材，显示 TikTok、Instagram、YouTube 等平台的可发布性，生成三种语言的内容包，估算现金成本和完成时间，经过一次人工确认后分发，并将表现、评论、需求和潜在客户线索回写到该产品。\n\n**明确不做：** 通用社媒日历、开放式 AI 写作、完整视频编辑器、订单履约 ERP、未经授权的全网爬虫。上述能力已经有强势产品，或会把团队拖入高合规与高维护成本。"
+      },
+      {
+        "id": "competition",
+        "type": "markdown",
+        "body": "## 竞争不是一个对手，而是客户现有工具栈\n\n| 客户要完成的工作 | 现有代表产品 | SailForge 应采用的策略 |\n| --- | --- | --- |\n| 商品同步、库存价格、代发 | DSers、AutoDS | 先连接和补充内容运营，不重做履约 |\n| AI 文案、图片与短视频 | Predis.ai、HeyGen、Canva | 通过适配器调用，差异化在商品事实和工作流 |\n| 多平台排程与发布 | Buffer、Postiz、Hootsuite | MVP 复用 Postiz，成熟后只直连关键平台 |\n| 社媒监听、分析与客户关怀 | Sprout Social、Hootsuite | 从产品级反馈和跨境线索切入，不追求企业级全量监听 |\n| 语音生成 | Fish Audio、MiniMax、小米、本地 TTS | 做供应商路由和预算控制，不把模型封装当护城河 |\n\n**产品护城河应来自四类复合数据：** 产品图谱、跨平台发布事件、用户修改与审批记忆、内容反馈到商品决策的闭环。开源组件和模型适配器能降低研发成本，但不会自然形成竞争壁垒。"
+      },
+      {
+        "id": "technical-feasibility",
+        "type": "markdown",
+        "body": "## 技术可行，真正难点在可靠性和平台关系\n\n**商品同步可行。** Shopify Admin GraphQL API 能读取商品、媒体、变体和库存，Webhooks 可在商品创建、更新及库存变化时触发近实时同步；需要处理访问范围、查询成本、版本升级、幂等和重放。\n\n**分发可行但不能承诺“全平台全自动”。** TikTok 提供直接发布和上传草稿能力；YouTube Data API 支持上传视频和元数据，但未通过审核的 API 项目存在私密发布限制；LinkedIn 内容发布需要对应权限且部分权限受限。MVP 应采用“草稿优先 + 人工确认 + 平台能力矩阵”，而不是隐藏平台差异。\n\n**媒体生成可通过适配器控制成本。** Fish Audio 当前按 UTF-8 字节用量计费，OpenCut 采用 MIT 许可证，Postiz 可自托管并提供多平台发布接口。需要注意 OpenCut 的新架构仍在重写，计划中的 headless/editor API 不能作为当前交付前提。"
+      },
+      {
+        "id": "critical-risks",
+        "type": "markdown",
+        "body": "## 三项红线决定项目能否商业化\n\n1. **移除 MediaCrawler 商业依赖。** 其仓库 README 明确写明禁止商业用途。商业 MVP 不嵌入、不分发、不建议客户运行，也不把其输出定义为受支持的数据源；只保留与来源无关的用户自有 JSON/CSV 导入，以及官方 API、授权数据商和用户自有导出。\n2. **先核验 1688 授权，再承诺商品自动同步。** 1688 有官方开放平台，但具体接口、数据用途和商业权限取决于应用资质与用户授权。验证完成前，产品文案只承诺“授权连接或结构化导入”。\n3. **把平台变化当作持续成本。** 社交平台的审核、配额、权限和 API 版本会变化。每个平台都需要能力探测、失败回退、人工接管、审计日志和连接健康度，不能用一次性连接器预算估算长期成本。\n\n此外还需建立素材授权、AI 合成标识、隐私与跨境数据、潜在客户线索合法使用、删除与导出等基础治理。"
+      },
+      {
+        "id": "business-model",
+        "type": "markdown",
+        "body": "## 商业模式应把软件费与可变成本分开\n\n建议采用三层订阅：Starter 49 美元/月、Growth 149 美元/月、Agency 399 美元/月，并对模型、视频渲染和第三方数据采用用量钱包或客户自带密钥。这样可以让软件毛利与模型价格波动解耦。\n\n**目标单位经济不是当前事实，而是验证门槛：** 软件收入毛利率 75%–85%；获客回收期少于 9 个月；年度客户留存高于 80%；总收入留存高于 90%；模型与媒体生成成本低于订阅收入的 15%，或全部透明转嫁。\n\n**资金策略：** 先以创始团队或小额天使资金完成 6 个月验证，不建议在平台权限、付费意愿和留存尚未证明前投入完整情报中心、全平台直连或大规模爬取基础设施。"
+      },
+      {
+        "id": "validation-plan",
+        "type": "markdown",
+        "body": "## 6 个月 MVP 必须用结果换取下一阶段投入\n\n1. **第 1–2 月：** 完成 Shopify 商品同步、产品中心、短视频内容包、三种语言、Postiz 草稿分发、人工确认、成本与耗时记录。\n2. **第 3–4 月：** 服务 10–20 家设计合作客户，收集每次修改、模板接受率、失败原因、实际发布耗时和付费意愿。\n3. **第 5–6 月：** 增加产品级表现回传、评论主题和人工确认的客户线索；形成可复用发布方案和定时任务。\n\n**继续投资门槛：** 首次可审核草稿少于 20 分钟；操作时间减少 50% 以上；发布任务完成率超过 60%；周复用率至少 30%；至少 5 个被重复采用的发布方案；Growth 客群愿意支付至少 99 美元/月；试点三个月留存超过 70%。若其中付费、复用和留存三项未达标，应收缩或停止，而不是继续增加平台数量。"
+      },
+      {
+        "id": "investment-view",
+        "type": "markdown",
+        "body": "## 投资判断：值得验证，不值得按大平台假设重投入\n\n| 维度 | 当前判断 | 投资含义 |\n| --- | --- | --- |\n| 需求强度 | 中高 | 跨境商家确有多语言、多平台、低人力运营需求 |\n| 产品差异 | 当前偏低，聚焦后可达中高 | 通用工具不可投；产品驱动闭环可验证 |\n| 技术可行性 | 高 | 主要能力有 API 或开源基础，但工程可靠性成本高 |\n| 获客可行性 | 中 | 可从 Shopify 应用、跨境服务商和代运营机构切入 |\n| 毛利潜力 | 中高 | 必须采用订阅与用量分离，避免包量侵蚀毛利 |\n| 平台与合规风险 | 高 | 是估值折价核心，需要权限、数据和素材治理 |\n| 风险投资适配度 | 待验证 | 达到留存与多租户扩张后再评估机构融资 |\n\n**最终建议：** 批准一个边界严格的 MVP 和设计合作客户计划；暂不批准全网爬虫、完整社媒监听、全平台直连、订单履约或自研基础模型。下一轮投资决策应由真实客户数据触发，而不是由新增功能数量触发。"
+      },
+      {
+        "id": "further-questions",
+        "type": "markdown",
+        "body": "## 下一轮必须回答的问题\n\n- 目标客户最愿意为“节省时间”“增加发布量”“降低成本”还是“获得线索”中的哪一个结果付费？\n- Shopify 商家和跨境代运营机构，谁的销售周期更短、留存和扩张更好？\n- 1688 官方授权能否覆盖所需的商品、图片、库存与价格字段，允许的商业用途是什么？\n- 哪三个发布平台贡献了目标客户 80% 的实际价值？\n- 用户是否愿意把评论、私信或潜在客户数据交给 SailForge 处理，哪些国家需要本地化存储或额外同意？\n- 内容生成成本是否可以稳定控制在订阅收入的 15% 以内？"
+      },
+      {
+        "id": "caveats",
+        "type": "markdown",
+        "body": "## 假设与局限\n\n本报告基于截至 2026 年 7 月 29 日可公开访问的政府数据、公司披露、官方产品文档、价格页和开源仓库。市场规模是透明的场景模型，不是第三方审计结论；12 万家跨境电商主体不等于 12 万家可付费客户。竞品价格、平台 API、模型价格和开源项目状态可能变化。报告没有替代 1688、社交平台、数据保护和素材版权方面的正式法律意见，也没有包含客户访谈、实际获客成本或付费留存数据。"
+      }
+    ],
+    "charts": [
+      {
+        "id": "sam-scenarios",
+        "title": "中国跨境商家可服务市场情景",
+        "subtitle": "基准情景约 7,200 万美元 ARR；结果主要受目标客户比例和年客单价影响。",
+        "type": "bar",
+        "intent": "comparison",
+        "question": "不同目标客户比例和年客单价假设下，可服务市场有多大？",
+        "rationale": "三个离散场景适合用柱状图直接比较年度经常性收入规模。",
+        "dataset": "sam_scenarios",
+        "sourceId": "mofcom-sizing",
+        "encodings": {
+          "x": {
+            "field": "scenario",
+            "type": "ordinal",
+            "label": "情景"
+          },
+          "y": {
+            "field": "sam_arr_usd_m",
+            "type": "quantitative",
+            "format": "number",
+            "label": "可服务市场",
+            "unit": "USD millions"
+          },
+          "tooltip": [
+            {
+              "field": "target_accounts",
+              "type": "quantitative",
+              "label": "目标账户"
+            },
+            {
+              "field": "fit_rate",
+              "type": "quantitative",
+              "format": "percent",
+              "label": "目标画像占比"
+            },
+            {
+              "field": "arr_per_account_usd",
+              "type": "quantitative",
+              "format": "currency",
+              "label": "年均收入"
+            }
+          ]
+        },
+        "xAxisTitle": "情景",
+        "yAxisTitle": "可服务市场（百万美元 ARR）",
+        "valueFormat": "number",
+        "unit": "USD millions",
+        "layout": "full",
+        "maxRows": 3
+      }
+    ],
+    "sources": [
+      {
+        "id": "mofcom-sizing",
+        "label": "中国商务部：跨境电商主体与生态规模",
+        "href": "https://english.mofcom.gov.cn/News/PressConference/art/2024/art_f2bd0621f8354841893548c14aa61d54.html",
+        "query": {
+          "engine": "SQLite",
+          "language": "sql",
+          "sql": "WITH assumptions AS (SELECT '低位' AS scenario, 120000 AS total_cross_border_entities, 0.15 AS fit_rate, 1200.0 AS arr_per_account_usd UNION ALL SELECT '基准', 120000, 0.25, 2400.0 UNION ALL SELECT '高位', 120000, 0.35, 3600.0) SELECT scenario, total_cross_border_entities, fit_rate, CAST(total_cross_border_entities * fit_rate AS INTEGER) AS target_accounts, arr_per_account_usd, total_cross_border_entities * fit_rate * arr_per_account_usd AS sam_arr_usd, total_cross_border_entities * fit_rate * arr_per_account_usd / 1000000.0 AS sam_arr_usd_m FROM assumptions;",
+          "description": "以商务部披露的超过 12 万家跨境电商主体为母体，计算低、中、高三种目标客户比例和年均收入情景。",
+          "executed_at": "2026-07-29T12:00:00+08:00",
+          "filters": [
+            "母体账户数固定为 120,000",
+            "目标画像比例分别为 15%、25%、35%",
+            "年均收入分别为 1,200、2,400、3,600 美元"
+          ],
+          "metric_definitions": [
+            "目标账户数 = 120,000 × 目标画像比例",
+            "可服务市场 ARR = 目标账户数 × 每账户年均收入",
+            "图表以百万美元表示，未包含交易抽成、服务收入或全球扩张"
+          ]
+        }
+      },
+      {
+        "id": "mofcom-trade",
+        "label": "中国商务部：2024 年前三季度跨境电商进出口",
+        "href": "https://english.mofcom.gov.cn/News/PressConference/art/2024/art_154e2df66a0e424c84307c680986fc47.html"
+      },
+      {
+        "id": "unctad-ecommerce",
+        "label": "UNCTAD：全球企业电子商务销售数据",
+        "href": "https://unctadstat.unctad.org/insights/theme/260"
+      },
+      {
+        "id": "shopify-scale",
+        "label": "Shopify：商家、国家和生态规模",
+        "href": "https://www.shopify.com/news/about-us"
+      },
+      {
+        "id": "sprout-10k",
+        "label": "Sprout Social 2025 Form 10-K",
+        "href": "https://www.sec.gov/Archives/edgar/data/1517375/000151737526000015/spt-20251231.htm"
+      },
+      {
+        "id": "sprout-pricing",
+        "label": "Sprout Social 官方价格",
+        "href": "https://sproutsocial.com/pricing/"
+      },
+      {
+        "id": "buffer-pricing",
+        "label": "Buffer 官方价格",
+        "href": "https://buffer.com/pricing"
+      },
+      {
+        "id": "postiz-pricing",
+        "label": "Postiz 官方价格",
+        "href": "https://postiz.com/pricing"
+      },
+      {
+        "id": "predis",
+        "label": "Predis.ai 自动内容与发布",
+        "href": "https://predis.ai/auto-posting/"
+      },
+      {
+        "id": "heygen",
+        "label": "HeyGen 官方价格",
+        "href": "https://www.heygen.com/pricing"
+      },
+      {
+        "id": "dsers",
+        "label": "DSers 官方价格与产品能力",
+        "href": "https://www.dsers.com/pricing"
+      },
+      {
+        "id": "autods",
+        "label": "AutoDS Shopify App Store 页面",
+        "href": "https://apps.shopify.com/AutoDS"
+      },
+      {
+        "id": "shopify-api",
+        "label": "Shopify Webhooks 文档",
+        "href": "https://shopify.dev/docs/apps/build/webhooks/subscribe"
+      },
+      {
+        "id": "tiktok-api",
+        "label": "TikTok Content Posting API",
+        "href": "https://developers.tiktok.com/products/content-posting-api"
+      },
+      {
+        "id": "youtube-api",
+        "label": "YouTube videos.insert API",
+        "href": "https://developers.google.com/youtube/v3/docs/videos/insert"
+      },
+      {
+        "id": "1688-terms",
+        "label": "1688 用户授权协议",
+        "href": "https://terms.alicdn.com/legal-agreement/terms/suit_bu1_b2b/suit_bu1_b2b202112221916_15367.html"
+      },
+      {
+        "id": "mediacrawler",
+        "label": "MediaCrawler GitHub 仓库",
+        "href": "https://github.com/NanmiCoder/MediaCrawler"
+      },
+      {
+        "id": "opencut",
+        "label": "OpenCut GitHub 仓库",
+        "href": "https://github.com/opencut-app/opencut"
+      },
+      {
+        "id": "fish-pricing",
+        "label": "Fish Audio API 价格与限额",
+        "href": "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits"
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-07-29T12:00:00+08:00",
+    "status": "ready",
+    "datasets": {
+      "sam_scenarios": [
+        {
+          "scenario": "低位",
+          "total_cross_border_entities": 120000,
+          "fit_rate": 0.15,
+          "target_accounts": 18000,
+          "arr_per_account_usd": 1200,
+          "sam_arr_usd": 21600000,
+          "sam_arr_usd_m": 21.6,
+          "confidence": "低"
+        },
+        {
+          "scenario": "基准",
+          "total_cross_border_entities": 120000,
+          "fit_rate": 0.25,
+          "target_accounts": 30000,
+          "arr_per_account_usd": 2400,
+          "sam_arr_usd": 72000000,
+          "sam_arr_usd_m": 72,
+          "confidence": "中低"
+        },
+        {
+          "scenario": "高位",
+          "total_cross_border_entities": 120000,
+          "fit_rate": 0.35,
+          "target_accounts": 42000,
+          "arr_per_account_usd": 3600,
+          "sam_arr_usd": 151200000,
+          "sam_arr_usd_m": 151.2,
+          "confidence": "低"
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "mofcom-sizing",
+      "label": "中国商务部：跨境电商主体与生态规模",
+      "href": "https://english.mofcom.gov.cn/News/PressConference/art/2024/art_f2bd0621f8354841893548c14aa61d54.html",
+      "query": {
+        "engine": "SQLite",
+        "language": "sql",
+        "sql": "WITH assumptions AS (SELECT '低位' AS scenario, 120000 AS total_cross_border_entities, 0.15 AS fit_rate, 1200.0 AS arr_per_account_usd UNION ALL SELECT '基准', 120000, 0.25, 2400.0 UNION ALL SELECT '高位', 120000, 0.35, 3600.0) SELECT scenario, total_cross_border_entities, fit_rate, CAST(total_cross_border_entities * fit_rate AS INTEGER) AS target_accounts, arr_per_account_usd, total_cross_border_entities * fit_rate * arr_per_account_usd AS sam_arr_usd, total_cross_border_entities * fit_rate * arr_per_account_usd / 1000000.0 AS sam_arr_usd_m FROM assumptions;",
+        "description": "以商务部披露的超过 12 万家跨境电商主体为母体，计算低、中、高三种目标客户比例和年均收入情景。",
+        "executed_at": "2026-07-29T12:00:00+08:00",
+        "filters": [
+          "母体账户数固定为 120,000",
+          "目标画像比例分别为 15%、25%、35%",
+          "年均收入分别为 1,200、2,400、3,600 美元"
+        ],
+        "metric_definitions": [
+          "目标账户数 = 120,000 × 目标画像比例",
+          "可服务市场 ARR = 目标账户数 × 每账户年均收入",
+          "图表以百万美元表示，未包含交易抽成、服务收入或全球扩张"
+        ]
+      }
+    }
+  ]
+}

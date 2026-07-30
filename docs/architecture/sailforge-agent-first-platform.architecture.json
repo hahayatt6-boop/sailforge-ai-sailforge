@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "SailForge Agent-first Platform",
+    "subtitle": "Conversation-led control plane, governed model routing, durable execution, and verifiable business outcomes",
+    "output": "sailforge-agent-first-platform.html",
+    "visual_preset": "blueprint",
+    "animation": "none",
+    "quality_profile": "standard",
+    "views": [
+      {
+        "id": "goal-to-result",
+        "label": "Goal to verified result",
+        "focus": ["customer", "experience", "agent_control", "governance", "workflow", "tools", "outcomes", "evidence"],
+        "note": "Follow a customer goal through planning, policy, durable execution, external results, and evidence."
+      },
+      {
+        "id": "model-governance",
+        "label": "Model cost and quality",
+        "focus": ["agent_control", "governance", "model_router", "data_memory", "evidence"],
+        "note": "See how agents request capabilities while the platform selects models, reserves budget, and records quality."
+      },
+      {
+        "id": "operator-control",
+        "label": "Observe and take over",
+        "focus": ["customer", "experience", "governance", "workflow", "evidence"],
+        "note": "The same mission remains visible and controllable from conversation or traditional console pages."
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "customer",
+      "type": "external",
+      "label": "Cross-border Team",
+      "sublabel": "goal · files · voice",
+      "pos": [40, 310],
+      "size": [145, 64]
+    },
+    {
+      "id": "experience",
+      "type": "frontend",
+      "label": "Experience Plane",
+      "sublabel": "chat + control console",
+      "pos": [240, 310],
+      "size": [155, 64],
+      "tag": "conversation-first"
+    },
+    {
+      "id": "agent_control",
+      "type": "backend",
+      "label": "Agent Control Plane",
+      "sublabel": "goal · plan · team",
+      "pos": [465, 310],
+      "size": [165, 64],
+      "tag": "no side effects"
+    },
+    {
+      "id": "governance",
+      "type": "security",
+      "label": "Governance Plane",
+      "sublabel": "policy · budget · approval",
+      "pos": [700, 310],
+      "size": [170, 64],
+      "tag": "hard gates"
+    },
+    {
+      "id": "workflow",
+      "type": "messagebus",
+      "label": "Durable Workflow",
+      "sublabel": "state · retry · compensate",
+      "pos": [940, 310],
+      "size": [170, 64],
+      "tag": "deterministic"
+    },
+    {
+      "id": "tools",
+      "type": "backend",
+      "label": "Tool Executor",
+      "sublabel": "schema · idempotency",
+      "pos": [1180, 310],
+      "size": [155, 64],
+      "tag": "only write path"
+    },
+    {
+      "id": "outcomes",
+      "type": "external",
+      "label": "Business Outcomes",
+      "sublabel": "sites · content · leads",
+      "pos": [1405, 310],
+      "size": [160, 64]
+    },
+    {
+      "id": "model_router",
+      "type": "cloud",
+      "label": "Model Router",
+      "sublabel": "cost · quality · fallback",
+      "pos": [600, 90],
+      "size": [165, 64],
+      "tag": "provider-neutral"
+    },
+    {
+      "id": "data_memory",
+      "type": "database",
+      "label": "Data & Memory",
+      "sublabel": "Postgres · R2 · vectors",
+      "pos": [815, 90],
+      "size": [165, 64],
+      "tag": "business truth"
+    },
+    {
+      "id": "event_hub",
+      "type": "messagebus",
+      "label": "Event Hub",
+      "sublabel": "queues · scheduler",
+      "pos": [1030, 90],
+      "size": [145, 64],
+      "tag": "at-least-once"
+    },
+    {
+      "id": "connectors",
+      "type": "cloud",
+      "label": "Connector Packs",
+      "sublabel": "CF · TTS · media · CRM",
+      "pos": [1175, 535],
+      "size": [165, 64],
+      "tag": "Shopify later"
+    },
+    {
+      "id": "evidence",
+      "type": "database",
+      "label": "Evidence & Audit",
+      "sublabel": "trace · cost · verification",
+      "pos": [940, 535],
+      "size": [170, 64],
+      "tag": "customer-visible"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "SailForge controlled runtime",
+      "wraps": [
+        "experience",
+        "agent_control",
+        "governance",
+        "workflow",
+        "tools",
+        "model_router",
+        "data_memory",
+        "event_hub",
+        "evidence"
+      ]
+    },
+    {
+      "kind": "security-group",
+      "label": "side-effect governance boundary",
+      "wraps": ["governance", "workflow", "tools"]
+    },
+    {
+      "kind": "region",
+      "label": "replaceable providers and platforms",
+      "wraps": ["connectors"]
+    }
+  ],
+  "connections": [
+    {
+      "id": "customer-to-experience",
+      "from": "customer",
+      "to": "experience",
+      "label": "goal",
+      "variant": "emphasis"
+    },
+    {
+      "id": "experience-to-agent",
+      "from": "experience",
+      "to": "agent_control",
+      "variant": "emphasis"
+    },
+    {
+      "id": "agent-to-governance",
+      "from": "agent_control",
+      "to": "governance",
+      "label": "ActionPlan",
+      "variant": "security"
+    },
+    {
+      "id": "governance-to-workflow",
+      "from": "governance",
+      "to": "workflow",
+      "label": "approved",
+      "variant": "emphasis"
+    },
+    {
+      "id": "workflow-to-tools",
+      "from": "workflow",
+      "to": "tools",
+      "variant": "emphasis"
+    },
+    {
+      "id": "tools-to-outcomes",
+      "from": "tools",
+      "to": "outcomes",
+      "label": "verified writes",
+      "variant": "emphasis",
+      "labelAt": [1370, 388]
+    },
+    {
+      "id": "agent-to-router",
+      "from": "agent_control",
+      "to": "model_router",
+      "label": "TaskProfile",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "left",
+      "route": "orthogonal-v"
+    },
+    {
+      "id": "router-to-data",
+      "from": "model_router",
+      "to": "data_memory",
+      "label": "usage + eval",
+      "variant": "dashed",
+      "labelAt": [790, 168]
+    },
+    {
+      "id": "data-to-agent",
+      "from": "data_memory",
+      "to": "agent_control",
+      "label": "facts + memory",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "orthogonal-v"
+    },
+    {
+      "id": "events-to-workflow",
+      "from": "event_hub",
+      "to": "workflow",
+      "label": "events",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "orthogonal-v"
+    },
+    {
+      "id": "workflow-to-evidence",
+      "from": "workflow",
+      "to": "evidence",
+      "label": "receipts",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "orthogonal-v"
+    },
+    {
+      "id": "tools-to-connectors",
+      "from": "tools",
+      "to": "connectors",
+      "label": "typed adapters",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "orthogonal-v"
+    },
+    {
+      "id": "outcomes-to-events",
+      "from": "outcomes",
+      "to": "event_hub",
+      "label": "feedback",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "right",
+      "via": [[1485, 220], [1175, 220]]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Agent-first, not agent-only",
+      "items": [
+        "Conversation is the default entry; precise pages remain available",
+        "Agents propose typed plans; workflows own execution",
+        "Every mission can be paused, edited, replayed, and audited"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Cost and safety gates",
+      "items": [
+        "Models are selected by capability, quality floor, latency, and budget",
+        "Paid calls reserve budget before execution",
+        "External writes pass policy, approval, idempotency, and verification"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Phased connector strategy",
+      "items": [
+        "MVP proves Cloudflare site generation and deployment",
+        "Content, distribution, intelligence, and leads follow on the same runtime",
+        "Shopify arrives later as a connector and tool pack, not a new core"
+      ]
+    }
+  ]
+}
