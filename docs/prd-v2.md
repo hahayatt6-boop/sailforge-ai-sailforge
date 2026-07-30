@@ -8,6 +8,8 @@
 
 > 2026-07-30 范围决策：首期先建设 Agent-first 平台基座，Shopify 延后为 Phase 3 可插拔连接器。本文中既有 Shopify 需求保留为长期产品目标，不再作为首期 MVP 前置条件。
 
+> **历史文档提示：** 上述范围决策已被 [SailForge V3：Shopify 增长运营智能体产品设计](superpowers/specs/2026-07-30-shopify-growth-agent-v3-design.md) 取代。V3 将已有订单的中小型 Shopify 商家作为首个客户，并将 Shopify 经营数据重新纳入 MVP。
+
 配套架构：
 
 - [Agent-first 业务架构](architecture/agent-first-business-architecture.md)

@@ -6,6 +6,8 @@
 > 关联业务架构：[SailForge Agent-first 业务架构](agent-first-business-architecture.md)
 > 可交互架构图：[SailForge Agent-first Platform](sailforge-agent-first-platform.html)
 
+> **历史文档提示：** 本文“Cloudflare 建站作为首个闭环、Shopify 延后”的范围假设已被 [SailForge V3：Shopify 增长运营智能体产品设计](../superpowers/specs/2026-07-30-shopify-growth-agent-v3-design.md) 取代。Agent/Workflow、权限、预算和模型路由原则仍可复用；下一版技术架构必须以 Shopify 经营事实层和每周商品增长计划为核心重构。
+
 ## 1. 技术目标
 
 SailForge 的底层不是“聊天框调用一组 API”，也不是传统页面外面包一层大模型，而是一套受治理的 Agent Runtime。

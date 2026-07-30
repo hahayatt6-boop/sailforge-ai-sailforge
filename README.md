@@ -1,9 +1,12 @@
 # SailForge
 
-SailForge（出海内容工坊）是面向跨境中小团队的本地优先内容运营工作台：将自有素材和合规趋势线索，转成多语言脚本、可切换的 TTS、视频草稿、人工审核与多平台发布动作。
+SailForge 是面向已有订单的中小型 Shopify 独立站经营者的增长运营智能体：根据真实商品、库存和订单数据发现增长机会，在预算和人工确认约束下完成多语言内容营销，并把流量、评论、线索和订单结果反馈到下一轮经营决策。
+
+当前仓库中的第一版代码仍是本地优先内容运营原型；后续产品与技术演进以 V3 设计文档为准。
 
 ## 产品与设计文档
 
+- [V3 Shopify 增长运营智能体产品设计（当前决策基准）](docs/superpowers/specs/2026-07-30-shopify-growth-agent-v3-design.md)
 - [V2 产品需求文档](docs/prd-v2.md)
 - [Shopify、语音与主动 Agent 方案（评审稿）](docs/architecture/shopify-voice-agent-plan.md)
 - [Agent Runtime 可交互架构图（方案）](docs/architecture/sailforge-agent-runtime.html)

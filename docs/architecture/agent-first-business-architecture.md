@@ -6,6 +6,8 @@
 > 关联技术架构：[SailForge Agent-first 技术架构](agent-first-technical-architecture.md)
 > 可交互架构图：[SailForge Agent-first Platform](sailforge-agent-first-platform.html)
 
+> **历史文档提示：** 本文“Shopify 延后、先建设通用 Agent 基座”的范围决策已被 [SailForge V3：Shopify 增长运营智能体产品设计](../superpowers/specs/2026-07-30-shopify-growth-agent-v3-design.md) 取代。本文保留用于记录架构演进；发生冲突时以 V3 文档为准。
+
 ## 1. 决策摘要
 
 SailForge 首期不再以 Shopify、菜单页面或单项 AI 工具为中心，而是先建设一个面向跨境中小团队的 Agent-first 业务操作系统。
